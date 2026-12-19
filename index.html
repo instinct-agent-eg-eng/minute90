@@ -814,17 +814,16 @@ function anyLive(){
   (state.data||[]).forEach(function(g){g.matches.forEach(function(m){if(m.state==="in")has=true;});});
   return has;
 }
-function schedule(){
-  if(timer){clearTimeout(timer);timer=null;}
-  var ms=anyLive()?30000:300000;
-  timer=setTimeout(function(){
-    timer=null;
-    if(document.visibilityState!=="visible")return;
-    cache={};
-    if(state.view==="match"){refreshMatch();}else{load(true);}
-    schedule();
-  },ms);
+function schedule(){ /* التحديث التلقائي شغال على interval تحت */ }
+function autoTick(){
+  if(document.visibilityState!=="visible")return;
+  if(state.loading)return;
+  var live=anyLive();
+  if(!live&&state.updated&&(Date.now()-state.updated)<290000)return;
+  cache={};
+  if(state.view==="match"){refreshMatch();}else{load(true);}
 }
+setInterval(autoTick,30000);
 document.getElementById("refresh").onclick=function(){
   var b=this;b.classList.add("spin");cache={};
   if(state.view==="match"){var id=(location.hash||"").slice(4);if(id)renderMatch(id);}
