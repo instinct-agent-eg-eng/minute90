@@ -859,7 +859,7 @@ function renderList(){
   if(state.err)html+='<div class="err">'+esc(state.err)+'</div>';
   if(liveCount&&state.filter!=="live")html+='<div class="livebar"><span class="pulse"></span><span>دلوقتي في '+liveCount+' ماتش شغال</span></div>';
   if(state.filter==="all"&&!state.q){
-    html+='<div class="quick"><a href="#/lg/eng.1">'+SVG.ball+'مباريات اليوم</a><a href="#/leagues">'+SVG.trophy+'الترتيب</a><a href="#/transfers">'+SVG.sub+'الانتقالات</a></div>';
+    html+='<div class="quick"><a href="#/">'+SVG.ball+'مباريات اليوم</a><a href="#/leagues">'+SVG.trophy+'الترتيب</a><a href="#/transfers">'+SVG.sub+'الانتقالات</a></div>';
   }
   var favMs=[],favIds={};
   profTeams().forEach(function(t){favIds[String(t.id)]=1;});
