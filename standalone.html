@@ -379,7 +379,7 @@ function lgName(n){var b=baseLeague(n);return LG[b]||b||"بطولة";}
 function teamName(t){var n=(t&&(t.team?t.team.displayName:t.displayName))||"";return TM[n]||n;}
 function isWomen(l){return /women|vrouwen|femenil|frauen|damallsvenskan|toppserien|\bwsl\b|nwsl|premi[eè]re ligue|liga f\b/i.test(l);}
 
-var state={date:null,filter:"all",data:{},loading:false,err:null,updated:null};
+var state={view:"list",date:null,filter:"all",data:{},loading:false,err:null,updated:null};
 var cache={};
 function fetchDay(k){
   if(cache[k]&&Date.now()-cache[k].t<45000) return Promise.resolve(cache[k].v);
@@ -686,6 +686,7 @@ function route(){
   var h=location.hash||"#/";
   if(h.indexOf("#/m/")===0){renderMatch(h.slice(4));return;}
   if(h.indexOf("#/settings")===0){renderSettings();return;}
+  state.view="list";
   if(!state.data||!Object.keys(state.data).length){load();}else{renderList();}
 }
 var timer=null;
