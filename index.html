@@ -359,6 +359,7 @@ function normalize(json, key){
       leagueBase: baseLeague(c.altGameNote || (e.season&&e.season.slug) || ""),
       date: d,
       state: ty.state || "pre",
+      period: st.period || 0,
       detail: ty.detail || ty.shortDetail || "",
       desc: ty.description || "",
       clock: st.displayClock || "",
@@ -412,10 +413,13 @@ function group(evs){
 function statusOf(m){
   if(m.state==="in"){
     var d=(m.detail||"").toUpperCase();
-    var label = m.clock || m.detail || "مباشر";
-    if(d.indexOf("HALFTIME")>-1 || d==="HT") label="بين الشوطين";
-    else if(d.indexOf("HALF")>-1 && d.indexOf("1ST")>-1) label="الشوط الأول";
-    return {cls:"live", time:label, note: m.desc && m.desc!=="In Progress" ? m.desc : ""};
+    if(d.indexOf("HALFTIME")>-1 || d==="HT") return {cls:"live", time:"HT", note:"بين الشوطين"};
+    var note = "";
+    if(d.indexOf("SUSP")>-1) note="متوقفة";
+    else if(m.period===1) note="الشوط الأول";
+    else if(m.period===2) note="الشوط التاني";
+    else if(m.period>=3) note="وقت إضافي";
+    return {cls:"live", time:(m.clock||m.detail||"مباشر"), note:note};
   }
   if(m.state==="post"){
     var dd=(m.detail||"").toUpperCase();
