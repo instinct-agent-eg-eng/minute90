@@ -463,9 +463,9 @@ function dayKey(d){var p=new Intl.DateTimeFormat("en-CA",{timeZone:TZ,year:"nume
 function espnDate(k){return k.replace(/-/g,"");}
 function keyToDate(k){var a=k.split("-");return new Date(Date.UTC(+a[0],+a[1]-1,+a[2],12));}
 function addDays(k,n){var d=keyToDate(k);d.setUTCDate(d.getUTCDate()+n);return dayKey(d);}
-function fmtTime(iso){return new Intl.DateTimeFormat("ar-EG",{timeZone:TZ,hour:"2-digit",minute:"2-digit",hour12:false}).format(new Date(iso));}
+function fmtTime(iso){return new Intl.DateTimeFormat("ar-EG-u-nu-latn",{timeZone:TZ,hour:"2-digit",minute:"2-digit",hour12:false}).format(new Date(iso));}
 var ARD="٠١٢٣٤٥٦٧٨٩";
-function arNum(x){return String(x==null?"":x).replace(/[0-9]/g,function(d){return ARD[+d];});}
+function arNum(x){return String(x==null?"":x);}
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c];});}
 function baseLeague(n){return (n||"").split(",")[0].trim();}
 var SLUG={"english-premier-league":"الدوري الإنجليزي الممتاز","spanish-laliga":"الدوري الإسباني","italian-serie-a":"الدوري الإيطالي","german-bundesliga":"الدوري الألماني","french-ligue-1":"الدوري الفرنسي","uefa-champions-league":"دوري أبطال أوروبا","uefa-europa-league":"الدوري الأوروبي","uefa-conference-league":"دوري المؤتمر الأوروبي","saudi-pro-league":"الدوري السعودي للمحترفين","egyptian-premier-league":"الدوري المصري","english-league-championship":"دوري البطولة الإنجليزي","caf-champions-league":"دوري أبطال أفريقيا","caf-confederation-cup":"كأس الكونفدرالية الأفريقية","english-fa-cup":"كأس الاتحاد الإنجليزي","spanish-copa-del-rey":"كأس ملك إسبانيا","italian-coppa-italia":"كأس إيطاليا","german-dfb-pokal":"كأس ألمانيا","french-coupe-de-france":"كأس فرنسا","dutch-eredivisie":"الدوري الهولندي","portuguese-primeira-liga":"الدوري البرتغالي","turkish-super-lig":"الدوري التركي","belgian-pro-league":"الدوري البلجيكي","greek-super-league":"الدوري اليوناني","scottish-premiership":"الدوري الاسكتلندي الممتاز","fifa-world-cup":"كأس العالم","africa-cup-of-nations":"كأس الأمم الأفريقية","uefa-nations-league":"دوري الأمم الأوروبية","club-friendly":"مباريات ودية"};
@@ -678,7 +678,7 @@ function renderList(){
     });
   }
   main.innerHTML=html;
-  document.getElementById("updated").textContent=state.updated?"آخر تحديث: "+new Intl.DateTimeFormat("ar-EG",{timeZone:TZ,hour:"2-digit",minute:"2-digit",hour12:true}).format(state.updated):"—";
+  document.getElementById("updated").textContent=state.updated?"آخر تحديث: "+new Intl.DateTimeFormat("ar-EG-u-nu-latn",{timeZone:TZ,hour:"2-digit",minute:"2-digit",hour12:true}).format(state.updated):"—";
   document.querySelectorAll(".day").forEach(function(b){b.onclick=function(){state.date=b.getAttribute("data-d");state.data={};state.filter="all";document.querySelectorAll(".f").forEach(function(x){x.classList.toggle("on",x.getAttribute("data-f")==="all");});load();};});
   var goalsScored=0;
   document.querySelectorAll(".m").forEach(function(el){
@@ -938,6 +938,33 @@ function renderPredictions(){
 
 /* ===== الأخبار والانتقالات ===== */
 var NEWS_URL="https://site.api.espn.com/apis/site/v2/sports/soccer/all/news?limit=50";
+var AR_FEEDS=["https://arabic.sport360.com/feed","https://www.filgoal.com/rss"];
+function fetchArabic(){
+  var i=0;
+  function tryNext(){
+    if(i>=AR_FEEDS.length)return Promise.reject(new Error("no-arabic"));
+    var u=AR_FEEDS[i++];
+    var ctl=new AbortController();var to=setTimeout(function(){ctl.abort();},7000);
+    return fetch(u,{signal:ctl.signal,cache:"no-store"}).then(function(r){
+      clearTimeout(to);
+      if(!r.ok)throw new Error("bad");
+      return r.text();
+    }).then(function(t){
+      var doc=new DOMParser().parseFromString(t,"text/xml");
+      var items=[].slice.call(doc.querySelectorAll("item")).map(function(it){
+        function g(tag){var e=it.querySelector(tag);return e?e.textContent.trim():"";}
+        var img="";
+        var mc=it.getElementsByTagName("media:content")[0];if(mc)img=mc.getAttribute("url")||"";
+        if(!img){var en=it.querySelector("enclosure");if(en)img=en.getAttribute("url")||"";}
+        if(!img){var th=it.getElementsByTagName("media:thumbnail")[0];if(th)img=th.getAttribute("url")||"";}
+        return {headline:g("title"),link:g("link"),published:g("pubDate"),img:img,byline:"Sport360 عربي"};
+      }).filter(function(x){return x.headline&&x.link;});
+      if(items.length<3)throw new Error("few");
+      return items;
+    }).catch(function(){clearTimeout(to);return tryNext();});
+  }
+  return tryNext();
+}
 var newsCache=null;
 function fetchNews(){
   if(newsCache&&Date.now()-newsCache.t<120000)return Promise.resolve(newsCache.v);
@@ -954,24 +981,35 @@ function renderNews(transfers){
   document.getElementById("strip").style.display="none";
   var main=document.getElementById("main");
   main.innerHTML='<div class="skel"></div><div class="skel"></div><div class="skel"></div>';
-  fetchNews().then(function(j){
-    var arts=(j.articles||[]).slice();
-    if(transfers)arts=arts.filter(function(a){return /transfer|sign|signing|loan|move|deal|swap|contract|release/i.test(a.headline||"");});
-    if(arts.length<(transfers?1:1)){
-      main.innerHTML='<div class="empty view"><div class="ico">'+SVG.ballBig+'</div><h4>'+(transfers?"مفيش أخبار انتقالات دلوقتي":"مفيش أخبار دلوقتي")+'</h4><p style="font-size:12px;color:#61748e">جرّب تحديث بعد شوية</p></div>';
+  var done=false;
+  var tmo=setTimeout(function(){if(!done){done=true;drawEspn();}},9000);
+  fetchArabic().then(function(items){
+    if(done)return;done=true;clearTimeout(tmo);
+    drawList(items,true);
+  }).catch(function(){ if(done)return; done=true; clearTimeout(tmo); drawEspn(); });
+
+  function drawEspn(){
+    fetchNews().then(function(j){drawList(((j.articles||[]).slice()).map(function(a){
+      return {headline:a.headline||"",link:((a.links&&((a.links.web||{}).href||(a.links.mobile||{}).href))||""),published:a.published,img:(((a.images||[])[0])||{}).url||"",byline:a.byline||"ESPN"};
+    }),false);}).catch(function(){main.innerHTML='<div class="err">مش قادر أجيب الأخبار دلوقتي. جرب تاني.</div>';});
+  }
+  function drawList(arts,arabic){
+    arts=arts.filter(function(a){return a.headline&&a.link;});
+    if(transfers)arts=arts.filter(function(a){return arabic?/انتقال|انتقل|صفقة|تعاقد|إعارة|اعارة|يوقع|وقع|ضم|ينضم|رحيل|بيع|شراء/.test(a.headline):/transfer|sign|signing|loan|move|deal|swap|contract|release/i.test(a.headline);});
+    var srcLine='<div class="note" style="padding:6px 13px 0">المصدر: '+(arabic?"Sport360 (عربي)":"ESPN (إنجليزي)")+'</div>';
+    if(!arts.length){
+      main.innerHTML='<div class="empty view"><div class="ico">'+SVG.ballBig+'</div><h4>'+(transfers?"مفيش أخبار انتقالات دلوقتي":"مفيش أخبار دلوقتي")+'</h4><p style="font-size:12px;color:#61748e">جرّب تحديث بعد شوية</p></div>'+srcLine;
       return;
     }
     var html='<div class="sec view"><h3>'+(transfers?SVG.sub+"الانتقالات":SVG.ball+"آخر الأخبار")+'</h3>';
     arts.slice(0,transfers?30:40).forEach(function(a){
-      var img=(((a.images||[])[0])||{}).url||"";
-      var lk=(a.links&&((a.links.web||{}).href||(a.links.mobile||{}).href))||"";
-      if(!lk)return;
-      html+='<a class="news" href="'+esc(lk)+'" target="_blank" rel="noopener">'+(img?'<img src="'+esc(img)+'" alt="" loading="lazy">':"")+
-        '<div class="tx"><b>'+esc(a.headline||"")+'</b><small>'+esc(a.byline||"ESPN")+' · '+esc(fmtWhen(new Date(a.published||Date.now())))+'</small></div></a>';
+      var img=a.img||"";
+      html+='<a class="news" href="'+esc(a.link)+'" target="_blank" rel="noopener">'+(img?'<img src="'+esc(img)+'" alt="" loading="lazy" onerror="this.style.display=\'none\'">':"")+
+        '<div class="tx"><b>'+esc(a.headline)+'</b><small>'+esc(a.byline||"")+' · '+esc(fmtWhen(new Date(a.published||Date.now())))+'</small></div></a>';
     });
-    html+='</div>';
+    html+='</div>'+srcLine;
     main.innerHTML=html;
-  }).catch(function(){main.innerHTML='<div class="err">مش قادر أجيب الأخبار دلوقتي. جرب تاني.</div>';});
+  }
 }
 function setNav(t){
   document.querySelectorAll("#tabs a").forEach(function(a){a.classList.toggle("on",a.getAttribute("data-t")===t);});
