@@ -198,6 +198,19 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom))}
 .news .tx b{font-size:13px;font-weight:600;line-height:1.35;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .news .tx small{color:var(--dim2);font-size:10.5px}
 
+
+.pcard{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:11px 12px;margin-bottom:10px;cursor:pointer}
+.prow{display:flex;justify-content:space-between;font-size:11px;color:var(--dim2);margin-bottom:8px}
+.pteams{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:9px}
+.pteams>div{flex:1;display:flex;align-items:center;gap:7px;min-width:0}
+.pteams>div:last-child{justify-content:flex-end}
+.pteams b{font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pteams>span{color:var(--dim2);font-size:12px}
+.pbar{display:flex;height:8px;border-radius:5px;overflow:hidden;background:var(--card2);direction:ltr}
+.pbar i{display:block;height:100%}
+.pmeta{display:flex;justify-content:space-between;font-size:11.5px;color:var(--dim);margin-top:7px;gap:8px}
+.pmeta b{color:#fff}
+
 </style>
 </head>
 <body>
@@ -624,7 +637,6 @@ function renderList(){
   document.getElementById("clive").textContent=liveCount?" ("+liveCount+")":"";
   var html="";
   if(state.err)html+='<div class="err">'+esc(state.err)+'</div>';
-  if(state.filter==="all"&&!state.err)html+=predSection();
   if(liveCount&&state.filter!=="live")html+='<div class="livebar"><span class="pulse"></span><span>دلوقتي في '+liveCount+' ماتش شغال</span></div>';
   if(!groups.length){ if(!state.err) html+='<div class="empty view"><div class="ico">'+SVG.ballBig+'</div><h4>مفيش ماتشات '+(state.filter==="live"?"شغالة دلوقتي":(state.filter==="pre"?"جاية":"في اليوم ده"))+'</h4><p style="font-size:12px;color:#61748e">جرّب يوم تاني من شريط الأيام فوق</p></div>'; }
   else{
@@ -853,23 +865,43 @@ function predict(m){
   ph=ph/tot;pa=pa/tot;pd=pd/tot;
   return {h:ph,a:pa,d:pd,ou:o.overUnder||null,conf:Math.max(ph,pa,pd)};
 }
-function predSection(){
+function renderPredictions(){
+  state.view="predictions";
+  document.getElementById("strip").style.display="none";
+  var main=document.getElementById("main");
   var list=[];
-  (state.data||[]).forEach(function(g){g.matches.forEach(function(m){var p=predict(m);if(p)list.push({m:m,p:p});});});
-  list.sort(function(x,y){return y.p.conf-x.p.conf;});
+  (state.data||[]).forEach(function(g){
+    g.matches.forEach(function(m){
+      var p=predict(m); if(!p)return;
+      var arr=[p.h,p.a,p.d].sort(function(x,y){return y-x;});
+      list.push({m:m,p:p,margin:arr[0]-arr[1]});
+    });
+  });
+  list.sort(function(x,y){return y.margin-x.margin;});
   list=list.slice(0,10);
-  if(!list.length)return "";
-  var html='<section class="league view"><div class="lhead"><span class="dot"></span><h2>توقعات النهارده</h2><span class="n">من أرقام المراهنات</span></div><div class="card">';
+  if(!list.length){
+    main.innerHTML='<div class="empty view"><div class="ico">'+SVG.stats+'</div><h4>مفيش توقعات متاحة النهارده</h4><p style="font-size:12px;color:#61748e">مفيش ماتشات فيها أرقام مراهنات في اليوم ده</p></div>';
+    return;
+  }
+  var html='<div class="view">';
   list.forEach(function(it){
     var m=it.m,p=it.p;
-    var fav=p.h>=p.a&&p.h>=p.d?teamName(m.home):(p.a>=p.d?teamName(m.away):"تعادل");
+    var favName,favPct;
+    if(p.h>=p.a&&p.h>=p.d){favName=teamName(m.home);favPct=Math.round(p.h*100);}
+    else if(p.a>=p.d){favName=teamName(m.away);favPct=Math.round(p.a*100);}
+    else {favName="تعادل";favPct=Math.round(p.d*100);}
     var hp=Math.round(p.h*100),ap=Math.round(p.a*100),dp=100-hp-ap;
-    html+='<div class="pred"><div class="tt">'+esc(teamName(m.home))+' × '+esc(teamName(m.away))+'</div>'
-      +'<div class="pb"><i style="width:'+hp+'%;background:var(--accent)"></i><i style="width:'+dp+'%;background:#64748b"></i><i style="width:'+ap+'%;background:#f97316"></i></div>'
-      +'<div class="pc">'+Math.round(p.conf*100)+'%</div></div>';
+    var when=(m.state==="pre")?fmtTime(m.date.toISOString()):(m.state==="in"?"مباشر":"انتهت");
+    html+='<div class="pcard" data-id="'+m.id+'">'
+      +'<div class="prow"><span>'+esc(lgName(m.league))+'</span><span>'+esc(when)+'</span></div>'
+      +'<div class="pteams"><div>'+crest(m.home)+'<b>'+esc(teamName(m.home))+'</b></div><span>×</span><div>'+crest(m.away)+'<b>'+esc(teamName(m.away))+'</b></div></div>'
+      +'<div class="pbar"><i style="width:'+hp+'%;background:var(--accent)"></i><i style="width:'+dp+'%;background:#64748b"></i><i style="width:'+ap+'%;background:#f97316"></i></div>'
+      +'<div class="pmeta"><span>المفضّل: <b>'+esc(favName)+'</b> · '+favPct+'%</span>'+(p.ou?'<span>فوق/تحت '+p.ou+' هدف</span>':"")+'</div>'
+      +'</div>';
   });
-  html+='</div><div class="note">توقع محسوب من أسعار المراهنات (moneyline) بعد تحويلها لاحتمالات — مش رأي خبراء ولا ضمان.</div></section>';
-  return html;
+  html+='<div class="note">التوقع محسوب من أرقام المراهنات (moneyline) بعد تحويلها لاحتمالات وتطبيعها — مش رأي خبراء ولا ضمان.</div></div>';
+  main.innerHTML=html;
+  main.querySelectorAll(".pcard").forEach(function(el){el.onclick=function(){location.hash="#/m/"+el.getAttribute("data-id");};});
 }
 
 /* ===== الأخبار والانتقالات ===== */
@@ -919,6 +951,17 @@ function route(){
   var h=location.hash||"#/";
   if(h.indexOf("#/m/")===0){setNav("matches");renderMatch(h.slice(4));return;}
   if(h.indexOf("#/settings")===0){setNav("settings");renderSettings();return;}
+  if(h.indexOf("#/predictions")===0){
+    setNav("predictions");
+    state.view="predictions";
+    if(state.data&&Object.keys(state.data).length){renderPredictions();return;}
+    load();
+    var wait=setInterval(function(){
+      if(state.data&&Object.keys(state.data).length){clearInterval(wait);if(state.view==="predictions")renderPredictions();}
+    },300);
+    setTimeout(function(){clearInterval(wait);},12000);
+    return;
+  }
   if(h.indexOf("#/news")===0){setNav("news");renderNews(false);return;}
   if(h.indexOf("#/transfers")===0){setNav("transfers");renderNews(true);return;}
   setNav("matches");
@@ -970,6 +1013,7 @@ if("serviceWorker" in navigator){window.addEventListener("load",function(){navig
 </script>
 <nav class="tabs" id="tabs">
   <a href="#/" data-t="matches"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="9"/><path d="M12 7.2l3.3 2.4-1.3 3.9h-4l-1.3-3.9z"/><path d="M12 3.2v4M4.3 9.6l3.4 1.4M19.7 9.6l-3.4 1.4M8 20l1.9-2.6M16 20l-1.9-2.6"/></svg><span>مباريات</span></a>
+  <a href="#/predictions" data-t="predictions"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M4 18V9M10 18V5M16 18v-6M22 18h-20"/></svg><span>توقعات</span></a>
   <a href="#/news" data-t="news"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3.5" y="5" width="17" height="14" rx="2.5"/><path d="M7 9.5h7M7 13h10M7 16h5"/></svg><span>أخبار</span></a>
   <a href="#/transfers" data-t="transfers"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h13l-3.2-3.2"/><path d="M20 15H7l3.2 3.2"/></svg><span>انتقالات</span></a>
   <a href="#/settings" data-t="settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1.08-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.6h.09A1.65 1.65 0 0 0 10.6 3V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9v.09a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg><span>الإعدادات</span></a>
