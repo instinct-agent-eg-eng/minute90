@@ -505,7 +505,8 @@ function load(){
     state.data=group(events.filter(function(e){return !isWomen(e.league);}));
     state.updated=new Date();
     if(key===dayKey(new Date())) checkGoals(events);
-    renderList(); schedule();
+    if(state.view==="list") renderList();
+    schedule();
   }).catch(function(){state.loading=false;state.err="حصلت مشكلة في تحميل البيانات.";renderList();});
 }
 function setLoading(){if(state.data&&Object.keys(state.data).length)return;document.getElementById("main").innerHTML='<div class="skel"></div><div class="skel"></div><div class="skel"></div><div class="skel"></div>';}
