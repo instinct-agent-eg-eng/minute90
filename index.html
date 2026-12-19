@@ -314,6 +314,36 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom))}
 #toast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translateX(-50%) translateY(12px);background:var(--card2);border:1px solid var(--line);color:var(--txt);font-size:12.5px;padding:10px 16px;border-radius:999px;z-index:950;opacity:0;transition:.25s;pointer-events:none;box-shadow:0 10px 30px rgba(0,0,0,.4)}
 #toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
 
+
+/* ===== البطولات ===== */
+.lgcard{display:flex;align-items:center;gap:11px;padding:12px 13px;border-bottom:1px solid var(--line);text-decoration:none;color:inherit}
+.lgcard:last-child{border-bottom:0}
+.lgcard:active{background:var(--card2)}
+.lgcard img{width:30px;height:30px;object-fit:contain;flex:0 0 auto}
+.lgcard .tx{flex:1;min-width:0}
+.lgcard b{font-size:13.5px;font-weight:600;display:block}
+.lgcard small{display:block;font-size:10.5px;color:var(--dim2)}
+.lgcard .cv{color:var(--dim2);font-size:16px}
+.lghead{display:flex;align-items:center;gap:11px;padding:12px 13px;background:var(--card);border:1px solid var(--line);border-radius:16px;margin-bottom:10px}
+.lghead img{width:46px;height:46px;object-fit:contain;flex:0 0 auto}
+.lghead h2{margin:0;font-size:15px;font-weight:800}
+.lghead .sub{font-size:11px;color:var(--dim);margin-top:2px}
+.lgbar{display:flex;gap:8px;overflow-x:auto;padding:2px 0 10px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.lgbar::-webkit-scrollbar{display:none}
+.lgtab{flex:0 0 auto;padding:7px 13px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--dim);font-size:12px;cursor:pointer;font-family:inherit;white-space:nowrap}
+.lgtab.on{background:color-mix(in srgb,var(--accent) 16%,transparent);border-color:color-mix(in srgb,var(--accent) 45%,var(--line));color:var(--accent);font-weight:700}
+.mrow{display:flex;align-items:center;gap:8px;padding:9px 12px;border-bottom:1px solid var(--line);text-decoration:none;color:inherit}
+.mrow:last-child{border-bottom:0}
+.mrow .tm{flex:1;min-width:0;font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--txt)}
+.mrow .sc{font-weight:800;font-size:13px;font-variant-numeric:tabular-nums;color:var(--txt)}
+.mrow .stt{font-size:10.5px;color:var(--dim2);min-width:56px;text-align:center}
+.mrow .stt.live{color:var(--accent)}
+.quick{display:flex;gap:8px;overflow-x:auto;padding:0 0 10px;scrollbar-width:none}
+.quick::-webkit-scrollbar{display:none}
+.quick a{flex:0 0 auto;display:flex;align-items:center;gap:6px;padding:8px 13px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--txt);font-size:12px;text-decoration:none;white-space:nowrap}
+.quick a svg{width:14px;height:14px;color:var(--accent)}
+select.lgsel{background:var(--card);border:1px solid var(--line);border-radius:10px;color:var(--txt);font-family:inherit;font-size:11.5px;padding:6px 8px;outline:none}
+
 </style>
 </head>
 <body>
@@ -327,6 +357,9 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom))}
     </a>
     <div class="spacer"></div>
     <div class="hicons">
+      <a class="iconbtn" href="#/leagues" id="cupBtn" aria-label="البطولات">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h2.2a2.3 2.3 0 0 1 0 4.6H17M7 5H4.8a2.3 2.3 0 0 0 0 4.6H7"/><path d="M12 14v3M8.5 20h7"/></svg>
+      </a>
       <button class="iconbtn" id="searchBtn" aria-label="بحث">
         <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
       </button>
@@ -476,7 +509,7 @@ var TM = {
   // هولندا / البرتغال / تركيا / بلجيكا / اليونان / اسكتلندا
   "Ajax Amsterdam":"أياكس أمستردام","PSV Eindhoven":"آيندهوفن","Feyenoord Rotterdam":"فينورد","AZ Alkmaar":"ألكمار",
   "FC Twente":"تفينتي","FC Utrecht":"أوترخت","Heerenveen":"هيرينفين","NEC Nijmegen":"نيميخن","Go Ahead Eagles":"جو أهيد إيجلز",
-  "Sparta Rotterdam":"سبارتا روتردام","PEC Zwolle":"زفوله","FC Groningen":"جرونينجن","Vitesse":"فيتيس","Willem II":"فيلم الثاني",
+  "Sparta Rotterdam":"سبارتا روتردام","PEC Zwolle":"زفوله","FC Groningen":"جرونينجن","Vitesse":"فيتيس",
   "Benfica":"بنفيكا","FC Porto":"بورتو","Sporting CP":"سبورتينج لشبونة","Braga":"براجا","Vitória de Guimaraes":"فيتوريا",
   "Maritimo":"ماريتيمو","Rio Ave":"ريو أفي","Moreirense":"موريرينزي","Estrela":"إستريلا","Arouca":"أروكا","Santa Clara":"سانتا كلارا",
   "Galatasaray":"غلطة سراي","Fenerbahce":"فنربخشة","Besiktas":"بشكتاش","Trabzonspor":"طرابزون سبور","Istanbul Basaksehir":"باشاك شهير",
@@ -497,7 +530,7 @@ var TM = {
   "Raja Casablanca":"الرجاء المغربي","Wydad Casablanca":"الوداد المغربي","Al Hilal Omdurman":"الهلال السوداني",
   "Al Merrikh":"المريخ السوداني","Mamelodi Sundowns":"صن داونز","Orlando Pirates":"أورلاندو بيراتس",
   "Kaizer Chiefs":"كايزر تشيفز","CR Belouizdad":"شباب بلوزداد","USM Alger":"اتحاد الجزائر","Club Sportif Sfaxien":"الصفاقسي",
-  "Petro de Luanda":"بترو أتلتيكو","AS Maniema Union":"مانييما","FC Nouadhibou":"نواذيبو","Stellenbosch":"ستيلينبوش",
+  "AS Maniema Union":"مانييما","FC Nouadhibou":"نواذيبو","Stellenbosch":"ستيلينبوش",
   "AmaZulu":"أمازولو","Chippa United":"تشيبا يونايتد","Golden Arrows":"جولدن أروز","Polokwane City FC":"بولوكواني",
   "TS Galaxy FC":"تي إس جالاكسي","Richards Bay FC":"ريتشاردز باي","Durban City":"ديربان سيتي","Marumo Gallants":"مارومو جالانتس",
   "Sekhukhune United":"سيكوخوني يونايتد","SuperSport United":"سوبر سبورت","Cape Town City":"كيب تاون سيتي",
@@ -509,9 +542,9 @@ var TM = {
   "United States":"الولايات المتحدة","Jamaica":"جامايكا","Japan":"اليابان","Korea Republic":"كوريا الجنوبية",
   "Cruz Azul":"كروز أزول","Guadalajara":"غوادالاخارا","New England Revolution":"نيو إنجلاند","Vancouver Whitecaps":"فانكوفر",
   "Bodo/Glimt":"بودو جليمت",
-  "Le Mans":"لومان","Lannion":"لانيون","Zulte-Waregem":"زولتي فارجيم","Le Havre":"لوهافر","Guingamp":"جانجان",
+  "Le Mans":"لومان","Lannion":"لانيون","Zulte-Waregem":"زولتي فارجيم","Le Havre":"لوهافر",
   "Caen":"كاين","Nimes":"نيم","Orléans":"أورليان","Rodez":"روديز","Amiens":"أميان","Ajaccio":"أجاكسيو",
-  "Bastia":"باستيا","Grenoble":"جرينوبل","Pau":"بو","Dunkerque":"دونكيرك","Laval":"لافال","Red Star FC 93":"ريد ستار",
+  "Bastia":"باستيا","Grenoble":"جرينوبل","Dunkerque":"دونكيرك","Laval":"لافال","Red Star FC 93":"ريد ستار",
   "Paris FC":"باريس إف سي","Clermont":"كليرمون","Martigues":"مارتيج","Troyes":"تروا","Boulogne":"بولوني",
   "Cercle Brugge KSV":"سيركل بروج","OH Leuven":"أو إتش لوفين","KV Mechelen":"مكلين","KV Kortrijk":"كورتريك",
   "Sint-Truidense":"سينت ترويدن","Westerlo":"فيسترلو","Charleroi":"شارلروا","Beerschot":"بيرشوت","Dender":"ديندر",
@@ -520,7 +553,7 @@ var TM = {
   "Vitoria Guimaraes":"فيتوريا","Casa Pia":"كازا بيا","Estoril":"إستوريل","Farense":"فارينسي","AVS":"أفي إس",
   "Arouca":"أروكا","Gil Vicente":"جيل فيسنتي","Nacional":"ناسيونال","Boavista":"بوافيستا",
   "Kayserispor":"قيصري سبور","Antalyaspor":"أنطاليا سبور","Bodrum FK":"بودروم","Eyupspor":"أيوب سبور",
-  "Amed SFK":"آمد سبور","Kasimpasa":"قاسم باشا","Hatayspor":"هاتاي سبور","Sivasspor":"سيواس سبور",
+  "Kasimpasa":"قاسم باشا","Hatayspor":"هاتاي سبور","Sivasspor":"سيواس سبور",
   "Adana Demirspor":"أضنة ديميرسبور","Rizespor":"ريزا سبور","Göztepe":"جوزتبه",
   "Spezia":"سبيزيا","Cittadella":"تشيتاديليا","Reggiana":"ريدجيانا","Juve Stabia":"يوفي ستابيا",
   "Pescara":"بيسكارا","Frosinone":"فروزينوني","Mantova":"مانتوفا","Südtirol":"سودتيرول","Entella":"إنتيلا",
@@ -831,6 +864,9 @@ function renderList(){
   var html="";
   if(state.err)html+='<div class="err">'+esc(state.err)+'</div>';
   if(liveCount&&state.filter!=="live")html+='<div class="livebar"><span class="pulse"></span><span>دلوقتي في '+liveCount+' ماتش شغال</span></div>';
+  if(state.filter==="all"&&!state.q){
+    html+='<div class="quick"><a href="#/lg/eng.1">'+SVG.ball+'مباريات اليوم</a><a href="#/leagues">'+SVG.trophy+'الترتيب</a><a href="#/transfers">'+SVG.sub+'الانتقالات</a></div>';
+  }
   var favMs=[],favIds={};
   profTeams().forEach(function(t){favIds[String(t.id)]=1;});
   if(Object.keys(favIds).length){
@@ -896,7 +932,8 @@ var SVG={
  sub:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h13l-3.2-3.2"/><path d="M20 15H7l3.2 3.2"/></svg>',
  stats:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 20v-9M12 20V5M19 20v-6"/></svg>',
  team:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="9" cy="8.5" r="3"/><path d="M3.5 19.5c0-2.8 2.6-4.6 5.5-4.6s5.5 1.8 5.5 4.6"/><path d="M16 6.2a2.8 2.8 0 0 1 0 5.4"/><path d="M17.6 19.5c0-1.7-.7-3-1.9-3.9"/></svg>',
- ballBig:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><circle cx="12" cy="12" r="9"/><path d="M12 7.2l3.3 2.4-1.3 3.9h-4l-1.3-3.9z"/><path d="M12 3.2v4M4.3 9.6l3.4 1.4M19.7 9.6l-3.4 1.4M8 20l1.9-2.6M16 20l-1.9-2.6"/></svg>'
+ trophy:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h2.2a2.3 2.3 0 0 1 0 4.6H17M7 5H4.8a2.3 2.3 0 0 0 0 4.6H7"/><path d="M12 14v3M8.5 20h7"/></svg>',
+  ballBig:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><circle cx="12" cy="12" r="9"/><path d="M12 7.2l3.3 2.4-1.3 3.9h-4l-1.3-3.9z"/><path d="M12 3.2v4M4.3 9.6l3.4 1.4M19.7 9.6l-3.4 1.4M8 20l1.9-2.6M16 20l-1.9-2.6"/></svg>'
 };
 var STATS=[["possessionPct","الاستحواذ"],["totalShots","التسديدات"],["shotsOnTarget","على المرمى"],["blockedShots","تسديدات محجوبة"],["wonCorners","الركنيات"],["offsides","التسلل"],["foulsCommitted","الأخطاء"],["yellowCards","بطاقات صفراء"],["redCards","بطاقات حمراء"],["saves","تصديات"],["totalPasses","التمريرات"],["accuratePasses","تمريرات صحيحة"],["passPct","دقة التمرير"],["totalCrosses","العرضيات"],["accurateCrosses","عرضيات صحيحة"],["effectiveTackles","تدخلات ناجحة"],["interceptions","الاعتراضات"],["effectiveClearance","التشتيت"]];
 
@@ -1345,7 +1382,28 @@ function renderNews(transfers){
   state.view=transfers?"transfers":"news";
   document.getElementById("strip").style.display="none";
   var main=document.getElementById("main");
-  main.innerHTML='<div class="skel"></div><div class="skel"></div><div class="skel"></div>';
+  var chips='<div class="lgbar" id="nchips" style="padding:2px 0 10px">'
+    +'<button class="lgtab'+(state.newsLg?"":" on")+'" data-nlg="">الكل</button>'
+    +LGS.slice(0,6).map(function(l){return '<button class="lgtab'+(state.newsLg===l.c?" on":"")+'" data-nlg="'+l.c+'">'+l.ar+'</button>';}).join("")
+    +'</div>';
+  main.innerHTML=chips+'<div class="skel"></div><div class="skel"></div><div class="skel"></div>';
+  main.querySelectorAll("[data-nlg]").forEach(function(b){
+    b.onclick=function(){state.newsLg=b.getAttribute("data-nlg")||null;renderNews(transfers);};
+  });
+  if(state.newsLg){
+    var host=document.getElementById("main");
+    fetch("https://site.api.espn.com/apis/site/v2/sports/soccer/"+state.newsLg+"/news?limit=40",{cache:"no-store"}).then(function(r){return r.json();}).then(function(j){
+      var arts=(j.articles||[]);
+      if(transfers)arts=arts.filter(function(a){return /transfer|sign|signing|loan|move|deal|swap|contract|release/i.test(a.headline||"");});
+      var html='<div class="sec view"><h3>'+(transfers?SVG.sub+"الانتقالات":SVG.ball+"آخر الأخبار")+' · '+esc(lgNameOf(state.newsLg))+'</h3>';
+      if(!arts.length)html+='<div class="hint" style="padding:0 2px">مفيش '+(transfers?"انتقالات":"أخبار")+' للبطولة دي دلوقتي.</div>';
+      else arts.slice(0,30).forEach(function(a){html+=newsRow(a);});
+      html+='</div><div class="note" style="padding:2px 13px 0">المصدر: ESPN (إنجليزي)</div>';
+      host.innerHTML=chips+html;
+      host.querySelectorAll("[data-nlg]").forEach(function(b){b.onclick=function(){state.newsLg=b.getAttribute("data-nlg")||null;renderNews(transfers);};});
+    }).catch(function(){host.innerHTML=chips+'<div class="err">مش قادر أجيب الأخبار دلوقتي. جرب تاني.</div>';});
+    return;
+  }
   var done=false;
   var tmo=setTimeout(function(){if(!done){done=true;drawEspn();}},9000);
   fetchArabic().then(function(items){
@@ -1363,7 +1421,8 @@ function renderNews(transfers){
     if(transfers)arts=arts.filter(function(a){return arabic?/انتقال|انتقل|صفقة|تعاقد|إعارة|اعارة|يوقع|وقع|ضم|ينضم|رحيل|بيع|شراء/.test(a.headline):/transfer|sign|signing|loan|move|deal|swap|contract|release/i.test(a.headline);});
     var srcLine='<div class="note" style="padding:6px 13px 0">المصدر: '+(arabic?"Sport360 (عربي)":"ESPN (إنجليزي)")+'</div>';
     if(!arts.length){
-      main.innerHTML='<div class="empty view"><div class="ico">'+SVG.ballBig+'</div><h4>'+(transfers?"مفيش أخبار انتقالات دلوقتي":"مفيش أخبار دلوقتي")+'</h4><p style="font-size:12px;color:#61748e">جرّب تحديث بعد شوية</p></div>'+srcLine;
+      main.innerHTML=chips+'<div class="empty view"><div class="ico">'+SVG.ballBig+'</div><h4>'+(transfers?"مفيش أخبار انتقالات دلوقتي":"مفيش أخبار دلوقتي")+'</h4><p style="font-size:12px;color:#61748e">جرّب تحديث بعد شوية</p></div>'+srcLine;
+      main.querySelectorAll("[data-nlg]").forEach(function(b){b.onclick=function(){state.newsLg=b.getAttribute("data-nlg")||null;renderNews(transfers);};});
       return;
     }
     var html='<div class="sec view"><h3>'+(transfers?SVG.sub+"الانتقالات":SVG.ball+"آخر الأخبار")+'</h3>';
@@ -1373,12 +1432,15 @@ function renderNews(transfers){
         '<div class="tx"><b>'+esc(a.headline)+'</b><small>'+esc(a.byline||"")+' · '+esc(fmtWhen(new Date(a.published||Date.now())))+'</small></div></a>';
     });
     html+='</div>'+srcLine;
-    main.innerHTML=html;
+    main.innerHTML=chips+html;
+    main.querySelectorAll("[data-nlg]").forEach(function(b){b.onclick=function(){state.newsLg=b.getAttribute("data-nlg")||null;renderNews(transfers);};});
   }
 }
 function setNav(t){
   document.querySelectorAll("#tabs a").forEach(function(a){a.classList.toggle("on",a.getAttribute("data-t")===t);});
   document.getElementById("strip").style.display=(t==="matches")?"":"none";
+  var hdr=document.getElementById("hdr");
+  if(hdr)hdr.style.display="";
 }
 
 /* ===== التوجيه ===== */
@@ -1397,6 +1459,8 @@ function route(){
     setTimeout(function(){clearInterval(wait);},12000);
     return;
   }
+  if(h.indexOf("#/leagues")===0){renderLeagues();return;}
+  if(h.indexOf("#/lg/")===0){renderLeague(h.slice(5).split("?")[0]);return;}
   if(h.indexOf("#/news")===0){setNav("news");renderNews(false);return;}
   if(h.indexOf("#/transfers")===0){setNav("transfers");renderNews(true);return;}
   setNav("matches");
@@ -1511,7 +1575,7 @@ function drawTeamList(q){
   box.innerHTML=arr.map(function(t){
     return '<div class="trow'+(ONB.sel[t.id]?" on":"")+'" data-t="'+esc(t.id)+'">'
       +(t.logo?'<img src="'+esc(t.logo)+'" alt="" loading="lazy" onerror="this.style.display=\'none\'">':"")
-      +'<span class="tn"><b>'+esc(t.ar||t.name)+'</b><small>'+esc(t.name)+'</small></span>'
+      +'<span class="tn"><b>'+esc(t.ar||t.name)+'</b>'+(String(t.ar||"")!==String(t.name||"")?'<small>'+esc(t.name)+'</small>':'')+'</span>'
       +'<span class="chk">'+(ONB.sel[t.id]?"✓":"")+'</span></div>';
   }).join("");
   box.querySelectorAll(".trow[data-t]").forEach(function(r){
@@ -1528,7 +1592,7 @@ function onbHTML(){
   return '<div class="onbwrap">'
    +'<div class="obadge">٩٠</div>'
    +'<h2>أهلاً بيك في دقيقة ٩٠</h2>'
-   +'<p class="lead">ماتشات ونتايج كل الدوريات: نتايج مباشرة، مواعيد، إحصائيات وترتيب — من غير أخبار ولا بث. اختار فرقك المفضلة وهتلاقي ماتشاتها فوق على طول.</p>'
+   +'<p class="lead">نتايج مباشرة ومواعيد وإحصائيات وترتيب لكل الدوريات، من غير أخبار ولا بث. اختار فرقك المفضلة وهتلاقي ماتشاتهم أول حاجة فوق.</p>'
    +'<div class="lbl">اسمك (اختياري)</div>'
    +'<input type="text" id="onbName" placeholder="اكتب اسمك..." value="'+esc((PROF&&PROF.name)||"")+'" autocomplete="off">'
    +'<div class="lbl" style="margin-top:18px">الفرق المفضلة <span style="color:var(--dim2)">(أي عدد)</span></div>'
@@ -1583,6 +1647,209 @@ function bootUI(){
   var kill=function(){if(sp&&sp.parentNode)sp.parentNode.removeChild(sp);};
   if(sp){setTimeout(function(){sp.classList.add("hide");setTimeout(kill,520);},1500);}
   if(!(PROF&&PROF.onb)){setTimeout(function(){openOnb(false);},1500);}
+}
+
+
+/* ===== البطولات ===== */
+var LGS=[
+  {c:"eng.1",ar:"الدوري الإنجليزي الممتاز"},
+  {c:"esp.1",ar:"الدوري الإسباني"},
+  {c:"ita.1",ar:"الدوري الإيطالي"},
+  {c:"ger.1",ar:"الدوري الألماني"},
+  {c:"fra.1",ar:"الدوري الفرنسي"},
+  {c:"uefa.champions",ar:"دوري أبطال أوروبا"},
+  {c:"uefa.europa",ar:"الدوري الأوروبي"},
+  {c:"ksa.1",ar:"الدوري السعودي"}
+];
+function lgNameOf(code){var l=LGS.filter(function(x){return x.c===code;})[0];return l?l.ar:code;}
+var LGC={};
+function lgEntries(j){
+  var e=((j.standings||{}).entries)||[];
+  if(!e.length&&j.children){j.children.forEach(function(c){e=e.concat(((c.standings||{}).entries)||[]);});}
+  return e;
+}
+function lgInfo(code,season){
+  var key=code+"|"+(season||"");
+  if(LGC[key]&&Date.now()-LGC[key].t<600000)return Promise.resolve(LGC[key].v);
+  var u="https://site.api.espn.com/apis/v2/sports/soccer/"+code+"/standings"+(season?("?season="+season):"");
+  return fetch(u,{cache:"no-store"}).then(function(r){if(!r.ok)throw new Error("HTTP");return r.json();}).then(function(j){
+    var v={code:code,id:String(j.id||""),name:j.name||"",season:j.season||{},seasons:(j.seasons||[]).slice(0,6),entries:lgEntries(j)};
+    LGC[key]={t:Date.now(),v:v};return v;
+  });
+}
+function lgLogo(id){return id?("https://a.espncdn.com/i/leaguelogos/soccer/500/"+id+".png"):"";}
+function lgStatsMap(e){var m={};(e.stats||[]).forEach(function(x){m[x.name]=x.displayValue;});return m;}
+
+function renderLeagues(){
+  state.view="leagues";setNav("leagues");
+  document.getElementById("strip").style.display="none";
+  var main=document.getElementById("main");
+  main.innerHTML='<div class="sec view"><h3>'+SVG.trophy+'البطولات</h3>'
+    +'<input type="text" id="lgq" placeholder="ابحث بالبطولة..." autocomplete="off" style="width:100%;background:var(--card);border:1px solid var(--line);border-radius:12px;color:var(--txt);padding:12px 14px;font-family:inherit;font-size:13.5px;outline:none;margin-bottom:10px">'
+    +'<div class="card" id="lglist"><div class="skel"></div><div class="skel"></div></div></div>';
+  var box=document.getElementById("lglist");
+  Promise.all(LGS.map(function(l){return lgInfo(l.c).catch(function(){return null;});})).then(function(infos){
+    var rows=LGS.map(function(l,i){
+      var inf=infos[i]||{};
+      var logo=lgLogo(inf.id);
+      return {c:l.c,ar:l.ar,en:inf.name||"",logo:logo};
+    });
+    function draw(q){
+      q=(q||"").trim().toLowerCase();
+      var f=rows.filter(function(r){return !q||r.ar.toLowerCase().indexOf(q)>-1||r.en.toLowerCase().indexOf(q)>-1;});
+      if(!f.length){box.innerHTML='<div class="empty" style="padding:22px 12px"><h4 style="font-size:13px">مفيش بطولة بالاسم ده</h4></div>';return;}
+      box.innerHTML=f.map(function(r){
+        return '<a class="lgcard" href="#/lg/'+r.c+'">'+(r.logo?'<img src="'+esc(r.logo)+'" alt="" loading="lazy" onerror="this.style.display=\'none\'">':SVG.trophy)
+          +'<span class="tx"><b>'+esc(r.ar)+'</b><small>'+esc(r.en)+'</small></span><span class="cv">‹</span></a>';
+      }).join("");
+    }
+    draw("");
+    var q=document.getElementById("lgq");
+    if(q)q.oninput=function(){draw(this.value);};
+  });
+}
+
+var LGTABS=[["news","الأخبار"],["table","الترتيب"],["scorers","الهدافون"],["transfers","الانتقالات"],["stats","الإحصائيات"],["best","أفضل اللاعبين"]];
+var LGSTATE={code:null,season:null,tab:"news"};
+function renderLeague(code){
+  state.view="league";setNav("leagues");
+  document.getElementById("strip").style.display="none";
+  var main=document.getElementById("main");
+  if(LGSTATE.code!==code){LGSTATE.code=code;LGSTATE.tab="news";LGSTATE.season=null;}
+  main.innerHTML='<div class="view"><div class="skel"></div><div class="skel"></div></div>';
+  lgInfo(code,LGSTATE.season).then(function(inf){
+    if(state.view!=="league")return;
+    if(!LGSTATE.season&&inf.season&&inf.season.year)LGSTATE.season=String(inf.season.year);
+    var seasons=inf.seasons.length?inf.seasons.map(function(x){return '<option value="'+x.year+'"'+(String(x.year)===String(LGSTATE.season)?" selected":"")+'>'+esc(x.seasonYears||x.year)+'</option>';}).join(""):"";
+    var tabs=LGTABS.map(function(t){return '<button class="lgtab'+(LGSTATE.tab===t[0]?" on":"")+'" data-lt="'+t[0]+'">'+t[1]+'</button>';}).join("");
+    main.innerHTML='<div class="view">'
+      +'<div class="lghead">'+(inf.id?'<img src="'+esc(lgLogo(inf.id))+'" alt="" onerror="this.style.display=\'none\'">':SVG.trophy)
+      +'<div style="flex:1;min-width:0"><h2>'+esc(lgNameOf(code))+'</h2><div class="sub">'+esc(inf.name||"")+'</div></div>'
+      +'<div style="display:flex;flex-direction:column;gap:6px;align-items:flex-end">'
+      +(seasons?'<select class="lgsel" id="lgSeason">'+seasons+'</select>':"")
+      +'<button class="iconbtn" id="lgBell" aria-label="الإشعارات" style="width:32px;height:32px;border-radius:10px"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 8-3 8h18s-3-1-3-8"/><path d="M13.7 20a2 2 0 0 1-3.4 0"/></svg></button>'
+      +'</div></div>'
+      +'<div class="lgbar" id="lgbar">'+tabs+'</div>'
+      +'<div id="lgbody"></div></div>';
+    main.querySelectorAll("[data-lt]").forEach(function(b){
+      b.onclick=function(){
+        LGSTATE.tab=b.getAttribute("data-lt");
+        main.querySelectorAll("[data-lt]").forEach(function(x){x.classList.toggle("on",x===b);});
+        lgDraw(inf);
+      };
+    });
+    var sel=document.getElementById("lgSeason");
+    if(sel)sel.onchange=function(){LGSTATE.season=this.value;renderLeague(code);};
+    var bl=document.getElementById("lgBell");
+    if(bl)bl.onclick=function(){location.hash="#/settings";};
+    lgDraw(inf);
+  }).catch(function(){main.innerHTML='<div class="err">مش قادر أجيب البطولة دي دلوقتي. جرب تاني.</div>';});
+}
+function lgDraw(inf){
+  var code=LGSTATE.code,tab=LGSTATE.tab,body=document.getElementById("lgbody");
+  if(!body)return;
+  var season=LGSTATE.season;
+  if(tab==="news"){
+    body.innerHTML='<div class="skel"></div><div class="skel"></div>';
+    Promise.all([
+      fetch("https://site.api.espn.com/apis/site/v2/sports/soccer/"+code+"/scoreboard",{cache:"no-store"}).then(function(r){return r.json();}).catch(function(){return {};}),
+      fetch("https://site.api.espn.com/apis/site/v2/sports/soccer/"+code+"/news?limit=12",{cache:"no-store"}).then(function(r){return r.json();}).catch(function(){return {};})
+    ]).then(function(res){
+      if(LGSTATE.tab!=="news"||state.view!=="league")return;
+      var sb=res[0]||{},nw=res[1]||{};
+      var evs=(sb.events||[]).slice();
+      var live=[],pre=[],post=[];
+      evs.forEach(function(e){
+        var c=(e.competitions||[])[0]||{},st=((c.status||{}).type||{}).state||"pre";
+        if(st==="in")live.push(e);else if(st==="post")post.push(e);else pre.push(e);
+      });
+      function grp(title,list){
+        if(!list.length)return "";
+        return '<div class="sec view"><h3>'+title+'</h3><div class="card">'+list.slice(0,12).map(lgMatchRow).join("")+'</div></div>';
+      }
+      var mhtml=grp("جارية الآن",live)+grp("القادمة",pre)+grp("المنتهية",post);
+      if(!mhtml)mhtml='<div class="sec view"><h3>جارية الآن</h3><div class="hint" style="padding:0 2px">مفيش ماتشات للبطولة دي دلوقتي.</div></div>';
+      var arts=(nw.articles||[]);
+      var nhtml='<div class="sec view"><h3>'+SVG.ball+'أخبار الدوري</h3>'+(arts.length?arts.slice(0,10).map(newsRow).join(""):'<div class="hint" style="padding:0 2px">مفيش أخبار دلوقتي.</div>')+'</div><div class="note" style="padding:2px 13px 0">المصدر: ESPN (إنجليزي)</div>';
+      body.innerHTML=mhtml+nhtml;
+    });
+    return;
+  }
+  if(tab==="table"){
+    var ent=inf.entries||[];
+    if(!ent.length){body.innerHTML='<div class="empty" style="padding:22px 12px"><h4 style="font-size:13px">الترتيب مش متاح للموسم ده</h4></div>';return;}
+    var rows=ent.map(function(e,i){
+      var m=lgStatsMap(e);
+      return '<tr><td>'+esc(arNum(m.rank||i+1))+'</td><td class="nm">'+esc(teamName(e.team))+'</td><td>'+esc(arNum(m.gamesPlayed||""))+'</td><td>'+esc(arNum(m.wins||""))+'</td><td>'+esc(arNum(m.ties||""))+'</td><td>'+esc(arNum(m.losses||""))+'</td><td>'+esc(arNum(m.pointDifferential||""))+'</td><td><b>'+esc(arNum(m.points||""))+'</b></td></tr>';
+    }).join("");
+    body.innerHTML='<div class="sec view"><table class="tbl"><thead><tr><th>#</th><th style="text-align:right">الفريق</th><th>لعب</th><th>ف</th><th>ت</th><th>خ</th><th>+/-</th><th>نقاط</th></tr></thead><tbody>'+rows+'</tbody></table></div>';
+    return;
+  }
+  if(tab==="stats"){
+    var en2=(inf.entries||[]).slice();
+    if(!en2.length){body.innerHTML='<div class="empty" style="padding:22px 12px"><h4 style="font-size:13px">الإحصائيات مش متاحة</h4></div>';return;}
+    en2.sort(function(a,b){return (parseFloat((lgStatsMap(b).pointsFor||"0")))-(parseFloat((lgStatsMap(a).pointsFor||"0")));});
+    var rr=en2.slice(0,10).map(function(e,i){
+      var m=lgStatsMap(e);
+      return '<tr><td>'+esc(arNum(i+1))+'</td><td class="nm">'+esc(teamName(e.team))+'</td><td>'+esc(arNum(m.pointsFor||""))+'</td><td>'+esc(arNum(m.pointsAgainst||""))+'</td><td>'+esc(arNum(m.pointDifferential||""))+'</td></tr>';
+    }).join("");
+    body.innerHTML='<div class="sec view"><h3>أقوى الهجمات</h3><table class="tbl"><thead><tr><th>#</th><th style="text-align:right">الفريق</th><th>له</th><th>عليه</th><th>+/-</th></tr></thead><tbody>'+rr+'</tbody></table></div>';
+    return;
+  }
+  if(tab==="scorers"||tab==="best"){
+    body.innerHTML='<div class="skel"></div><div class="skel"></div>';
+    var u2="https://site.api.espn.com/apis/site/v2/sports/soccer/"+code+"/statistics"+(season?("?season="+season):"");
+    fetch(u2,{cache:"no-store"}).then(function(r){return r.json();}).then(function(j){
+      if(LGSTATE.tab!==tab||state.view!=="league")return;
+      var groups=j.stats||[];
+      function leaders(name){var g=groups.filter(function(x){return x.name===name;})[0];return ((g&&g.leaders)||[]);}
+      function table(name,title,n){
+        var L=leaders(name).slice(0,n||10);
+        if(!L.length)return "";
+        var rows2=L.map(function(x,i){return '<tr><td>'+esc(arNum(i+1))+'</td><td class="nm">'+esc(x.athlete.displayName)+'</td><td>'+esc(arNum(String(x.value)))+'</td></tr>';}).join("");
+        return '<div class="sec view"><h3>'+title+'</h3><table class="tbl"><thead><tr><th>#</th><th style="text-align:right">اللاعب</th><th>العدد</th></tr></thead><tbody>'+rows2+'</tbody></table></div>';
+      }
+      if(tab==="best"){
+        var b=table("goalsLeaders","أفضل 5 لاعبين",5);
+        body.innerHTML=b||'<div class="empty" style="padding:22px 12px"><h4 style="font-size:13px">مفيش بيانات لاعبين للموسم ده</h4></div>';
+      }else{
+        body.innerHTML=(table("goalsLeaders","الهدافون")+table("assistsLeaders","صنّاع الأهداف"))||'<div class="empty" style="padding:22px 12px"><h4 style="font-size:13px">مفيش بيانات هدافين للموسم ده</h4></div>';
+      }
+    }).catch(function(){body.innerHTML='<div class="err">مش قادر أجيب البيانات دي.</div>';});
+    return;
+  }
+  if(tab==="transfers"){
+    body.innerHTML='<div class="skel"></div><div class="skel"></div>';
+    fetch("https://site.api.espn.com/apis/site/v2/sports/soccer/"+code+"/news?limit=40",{cache:"no-store"}).then(function(r){return r.json();}).then(function(j){
+      if(LGSTATE.tab!=="transfers"||state.view!=="league")return;
+      var arts=(j.articles||[]).filter(function(a){return /transfer|sign|signing|loan|move|deal|swap|contract|release/i.test(a.headline||"");});
+      body.innerHTML=arts.length?('<div class="sec view"><h3>'+SVG.sub+'انتقالات البطولة</h3>'+arts.slice(0,25).map(newsRow).join("")+'</div><div class="note" style="padding:2px 13px 0">المصدر: ESPN (إنجليزي)</div>'):'<div class="empty" style="padding:22px 12px"><h4 style="font-size:13px">مفيش انتقالات دلوقتي</h4></div>';
+    }).catch(function(){body.innerHTML='<div class="err">مش قادر أجيب الانتقالات.</div>';});
+    return;
+  }
+}
+function newsRow(a){
+  var img=(((a.images||[])[0])||{}).url||"";
+  var lk=(a.links&&((a.links.web||{}).href||(a.links.mobile||{}).href))||"";
+  return '<a class="news" href="'+esc(lk)+'" target="_blank" rel="noopener">'+(img?'<img src="'+esc(img)+'" alt="" loading="lazy" onerror="this.style.display=\'none\'">':"")
+    +'<div class="tx"><b>'+esc(a.headline||"")+'</b><small>'+esc(fmtWhen(new Date(a.published||Date.now())))+'</small></div></a>';
+}
+function lgMatchRow(e){
+  var c=(e.competitions||[])[0]||{},st=(c.status||{}),ty=st.type||{},comps=c.competitors||[];
+  var h=comps.filter(function(x){return x.homeAway==="home";})[0]||comps[0];
+  var a=comps.filter(function(x){return x.homeAway==="away";})[0]||comps[1];
+  if(!h||!a)return "";
+  var live=ty.state==="in";
+  var label=live?(st.displayClock||ty.detail||""):(ty.state==="post"?"انتهت":fmtTime(new Date(e.date||c.date)));
+  return '<a class="mrow" href="#/m/'+esc(e.id)+'">'
+    +'<span class="tm">'+esc(teamName(h))+'</span>'
+    +'<span class="sc">'+esc(arNum(h.score!=null?h.score:"-"))+'</span>'
+    +'<span class="stt'+(live?" live":"")+'">'+esc(label)+'</span>'
+    +'<span class="sc">'+esc(arNum(a.score!=null?a.score:"-"))+'</span>'
+    +'<span class="tm" style="text-align:left">'+esc(teamName(a))+'</span></a>';
+}
+function fmtTime(d){
+  try{return new Intl.DateTimeFormat("ar-EG-u-nu-latn",{timeZone:TZ,hour:"2-digit",minute:"2-digit",hour12:true}).format(d);}catch(e){return "";}
 }
 
 window.addEventListener("hashchange",route);
