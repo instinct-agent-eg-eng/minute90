@@ -232,6 +232,41 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom))}
 .sheet h4{margin:0 0 8px;font-size:14px}
 .sheet p{margin:0 0 12px;font-size:12.5px;color:var(--dim);line-height:1.6}
 
+
+/* ===== صفحة الماتش الجديدة ===== */
+.mbar{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.mbar .lchip{display:inline-flex;align-items:center;gap:6px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:12px;color:#cfe0f5}
+.mbar .spacer{flex:1}
+.mbar .ib{width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:var(--card);display:grid;place-items:center;color:var(--txt)}
+.mscore{display:flex;align-items:center;justify-content:space-between;gap:6px;margin:6px 0 4px}
+.mscore .side{flex:1;display:flex;flex-direction:column;align-items:center;gap:8px;min-width:0}
+.mscore .side .crest{width:56px;height:56px}
+.mscore .side .nm{font-size:13px;font-weight:600;text-align:center}
+.mscore .num{font-size:30px;font-weight:800;font-variant-numeric:tabular-nums}
+.mclock{position:relative;width:96px;height:96px;display:grid;place-items:center;flex:0 0 auto}
+.mclock svg{position:absolute;inset:0;transform:rotate(-90deg)}
+.mclock .tm{font-size:17px;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:.5px}
+.mhalf{text-align:center;font-size:12px;color:var(--dim);margin-bottom:10px}
+.mtabs{display:flex;gap:16px;overflow-x:auto;padding:0 0 8px;border-bottom:1px solid var(--line);margin:0 -12px 12px;padding-inline:12px;scrollbar-width:none}
+.mtabs::-webkit-scrollbar{display:none}
+.mtabs button{flex:0 0 auto;background:none;border:0;color:var(--dim);font-family:inherit;font-size:13.5px;padding:8px 2px;position:relative;cursor:pointer}
+.mtabs button.on{color:var(--accent);font-weight:700}
+.mtabs button.on:after{content:"";position:absolute;inset-inline:0;bottom:-9px;height:3px;border-radius:3px;background:var(--accent)}
+.dl{display:flex;justify-content:space-between;padding:9px 13px;border-bottom:1px solid var(--line);font-size:12.5px}
+.dl:last-child{border-bottom:0}
+.dl span{color:var(--dim)}
+.dl b{font-weight:600;color:#dce8f7}
+.lu2{padding:10px 13px}
+.lu2 .frm{display:inline-block;background:var(--card2);border:1px solid var(--line);border-radius:8px;padding:3px 9px;font-size:11.5px;color:var(--accent);margin-bottom:8px}
+.lu2 h5{margin:10px 0 6px;font-size:12px;color:var(--dim)}
+.lu2 .p{display:flex;gap:8px;align-items:center;font-size:12.5px;padding:3px 0;color:#dce8f7}
+.lu2 .p em{font-style:normal;color:var(--dim2);font-size:10.5px;flex:0 0 30px}
+.tbl{width:100%;border-collapse:collapse;font-size:12px}
+.tbl th{color:var(--dim2);font-weight:600;text-align:center;padding:7px 4px;font-size:11px;border-bottom:1px solid var(--line)}
+.tbl td{padding:7px 4px;text-align:center;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
+.tbl td.nm{text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:130px}
+.tbl tr.me td{background:color-mix(in srgb, var(--accent) 14%, transparent);font-weight:700}
+
 </style>
 </head>
 <body>
@@ -496,6 +531,7 @@ function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){retur
 function baseLeague(n){return (n||"").split(",")[0].trim();}
 var SLUG={"english-premier-league":"الدوري الإنجليزي الممتاز","spanish-laliga":"الدوري الإسباني","italian-serie-a":"الدوري الإيطالي","german-bundesliga":"الدوري الألماني","french-ligue-1":"الدوري الفرنسي","uefa-champions-league":"دوري أبطال أوروبا","uefa-europa-league":"الدوري الأوروبي","uefa-conference-league":"دوري المؤتمر الأوروبي","saudi-pro-league":"الدوري السعودي للمحترفين","egyptian-premier-league":"الدوري المصري","english-league-championship":"دوري البطولة الإنجليزي","caf-champions-league":"دوري أبطال أفريقيا","caf-confederation-cup":"كأس الكونفدرالية الأفريقية","english-fa-cup":"كأس الاتحاد الإنجليزي","spanish-copa-del-rey":"كأس ملك إسبانيا","italian-coppa-italia":"كأس إيطاليا","german-dfb-pokal":"كأس ألمانيا","french-coupe-de-france":"كأس فرنسا","dutch-eredivisie":"الدوري الهولندي","portuguese-primeira-liga":"الدوري البرتغالي","turkish-super-lig":"الدوري التركي","belgian-pro-league":"الدوري البلجيكي","greek-super-league":"الدوري اليوناني","scottish-premiership":"الدوري الاسكتلندي الممتاز","fifa-world-cup":"كأس العالم","africa-cup-of-nations":"كأس الأمم الأفريقية","uefa-nations-league":"دوري الأمم الأوروبية","club-friendly":"مباريات ودية"};
 function slugKey(x){return (x||"").replace(/^\d{4}(-\d{2})?-/,"");}
+var LCODE={"english-premier-league":"eng.1","spanish-laliga":"esp.1","italian-serie-a":"ita.1","german-bundesliga":"ger.1","french-ligue-1":"fra.1","uefa-champions-league":"uefa.champions","uefa-europa-league":"uefa.europa","uefa-conference-league":"uefa.europa.conf","saudi-pro-league":"ksa.1","caf-champions-league":"caf.champions","english-league-championship":"eng.2","turkish-super-lig":"tur.1","dutch-eredivisie":"ned.1","portuguese-primeira-liga":"por.1","belgian-pro-league":"bel.1","greek-super-league":"gre.1","scottish-premiership":"sco.1","fifa-world-cup":"fifa.world","africa-cup-of-nations":"caf.nations"};
 function lgName(n){var b=baseLeague(n);if(LG[b])return LG[b];var m=b.replace(/^(Italian|Spanish|German|French|Dutch|Portuguese|English|Scottish|Belgian|Greek|Turkish)\s+/i,"");if(LG[m])return LG[m];return b||"بطولة";}
 function crest(t,cls){
   var n=teamName(t)||"";
@@ -868,68 +904,149 @@ function renderMatch(id){
     .then(function(d){drawMatch(d);})
     .catch(function(e){main.innerHTML='<div class="err">مش قادر أجيب تفاصيل الماتش ده دلوقتي. جرب تاني. ['+esc((e&&e.message)||"")+']</div><a class="btn" href="#/">رجوع للماتشات</a>';});
 }
+var MTABS=[["events","الأحداث"],["details","التفاصيل"],["lineup","التشكيلة"],["stats","الإحصائيات"],["table","الترتيب"],["scorers","الهدافون"],["news","الأخبار"]];
+var clockTimer=null;
+function stopClock(){if(clockTimer){clearInterval(clockTimer);clockTimer=null;}}
+function fmtClock(sec){var m=Math.floor(sec/60),ss=Math.floor(sec%60);return m+":"+(ss<10?"0":"")+ss;}
+function startClock(){
+  stopClock();
+  if(!state.clockBase)return;
+  function tick(){
+    var el=document.getElementById("mclockTm");
+    if(!el){stopClock();return;}
+    var sec=state.clockBase.sec+(Date.now()-state.clockBase.at)/1000;
+    el.textContent=fmtClock(sec);
+  }
+  tick();
+  clockTimer=setInterval(tick,1000);
+}
+function shareMatch(){
+  var u=location.href;
+  try{
+    if(navigator.share){navigator.share({title:"دقيقة ٩٠",url:u});return;}
+    if(navigator.clipboard){navigator.clipboard.writeText(u);alert("اتنسخ لينك الماتش");return;}
+  }catch(e){}
+  alert(u);
+}
+function showBell(){
+  var el=document.createElement("div");
+  el.className="sheet";
+  el.innerHTML='<div class="box"><h4>الإشعارات</h4><p>صوت الهدف والإلغاء ومراجعة VAR بيشتغلوا والتطبيق مفتوح. الإشعارات والتطبيق مقفول محتاجة سيرفر — لسه مش متفعّلة.</p><div style="display:flex;gap:8px"><button class="btn acc" id="goSet" style="flex:1">إعدادات الأصوات</button><button class="btn" id="closeSheet" style="flex:1">تمام</button></div></div>';
+  document.body.appendChild(el);
+  el.onclick=function(e){if(e.target===el)el.remove();};
+  el.querySelector("#closeSheet").onclick=function(){el.remove();};
+  el.querySelector("#goSet").onclick=function(){el.remove();location.hash="#/settings";};
+}
+function emptyBox(msg){
+  return '<div class="empty view" style="padding:34px 16px"><div class="ico">'+SVG.ballBig+'</div><h4>'+esc(msg)+'</h4></div>';
+}
 function drawMatch(d){
+  state.matchData=d;
   try{((d.boxscore||{}).teams||[]).forEach(function(t){if(t.team&&t.team.id&&t.team.logo)LOGOS[t.team.id]=t.team.logo;});}catch(e){}
   var h=d.header||{},c=(h.competitions||[])[0]||{},comps=c.competitors||[];
   var home=comps.filter(function(x){return x.homeAway==="home";})[0]||comps[0];
   var away=comps.filter(function(x){return x.homeAway==="away";})[0]||comps[1];
   if(!home||!away){document.getElementById("main").innerHTML='<div class="err">مفيش تفاصيل للماتش ده.</div><a class="btn" href="#/">رجوع</a>';return;}
   var st=c.status||{},ty=st.type||{};
-  var ps=statusOf({state:ty.state||"pre",period:st.period||0,detail:ty.detail||"",clock:st.displayClock||"",date:new Date(c.date||Date.now())});
-  var hc=home.team.color?"#"+home.team.color:"#1f6feb";
-  var ac=away.team.color?"#"+away.team.color:"#f97316";
-  var lg=lgName((h.league&&h.league.name)||"");
-  var venue=(c.venue&&c.venue.fullName)||"";
   var hs=home.score!=null?home.score:"-",as=away.score!=null?away.score:"-";
-  state.matchLive=(ty.state==="in");
-  try{var sm=scoreMap();sm[c.id||state.matchId]=hs+"-"+as;saveScoreMap(sm);}catch(e){}
-  goalsPrimed=true;
-  var html='<div class="dhead"><div class="glow" style="background:radial-gradient(circle at 20% 0%, '+esc(hc)+'55, transparent 60%),radial-gradient(circle at 80% 0%, '+esc(ac)+'55, transparent 60%)"></div>'
-    +'<a class="dback" href="#/">› رجوع</a>'
-    +'<div class="dleague">'+esc(lg)+'</div>'
-    +'<div class="dscore">'
-      +'<div class="dteam">'+crest(home,"lg")+'<span>'+esc(teamName(home))+'</span></div>'
-      +'<div class="dnum"><b>'+esc(arNum(hs))+'</b><i>:</i><b>'+esc(arNum(as))+'</b></div>'
-      +'<div class="dteam">'+crest(away,"lg")+'<span>'+esc(teamName(away))+'</span></div>'
+  var live=(ty.state==="in");
+  var half="";
+  if(live){half=(st.period===1)?"الشوط الأول":(st.period===2?"الشوط التاني":(st.period>=3?"وقت إضافي":"مباشر"));}
+  else if(ty.state==="post"){half="انتهت المباراة";}
+  else{half=fmtTime(c.date||Date.now())+" · لسه ما بدأتش";}
+  var lg=(h.league&&h.league.name)||"";
+  var lslug=(h.league&&h.league.slug)||"";
+  state.matchLeague=LCODE[slugKey(lslug)]||LCODE[slugKey(state.matchSlug||"")]||"";
+  state.clockBase=live?{sec:(typeof st.clock==="number"?st.clock:0),at:Date.now()}:null;
+  var arc=live?('<circle cx="48" cy="48" r="42" fill="none" stroke="var(--accent)" stroke-width="4" stroke-linecap="round" stroke-dasharray="264" stroke-dashoffset="'+Math.max(0,264-264*Math.min(1,(state.clockBase.sec/60)/90)).toFixed(0)+'"/>'):"";
+  var html='<div class="mbar"><span class="lchip">'+esc(lgName(lg))+'</span><span class="spacer"></span>'
+    +'<button class="ib" id="shareBtn" aria-label="مشاركة"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7"/><path d="M12 16V3"/><path d="M8 7l4-4 4 4"/></svg></button>'
+    +'<button class="ib" id="bellBtn2" aria-label="إشعارات"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 8-3 8h18s-3-1-3-8"/><path d="M13.7 20a2 2 0 0 1-3.4 0"/></svg></button></div>'
+    +'<div class="mscore">'
+      +'<div class="side">'+crest(home)+'<span class="nm">'+esc(teamName(home))+'</span></div>'
+      +'<div class="num">'+esc(arNum(hs))+'</div>'
+      +'<div class="mclock"><svg width="96" height="96" viewBox="0 0 96 96"><circle cx="48" cy="48" r="42" fill="none" stroke="#1F2A44" stroke-width="4"/>'+arc+'</svg>'
+        +'<span class="tm" id="mclockTm">'+(live?fmtClock(state.clockBase.sec):(ty.state==="post"?"انتهت":fmtClock(0)))+'</span></div>'
+      +'<div class="num">'+esc(arNum(as))+'</div>'
+      +'<div class="side">'+crest(away)+'<span class="nm">'+esc(teamName(away))+'</span></div>'
     +'</div>'
-    +'<div class="dstat"><span class="pill'+(ps.cls==="live"?" live":"")+'">'+(ps.cls==="live"?'<span class="pulse"></span>':"")+esc(arNum(ps.time))+(ps.note?" · "+esc(ps.note):"")+'</span>'
-    +(venue?'<div style="margin-top:7px;font-size:11px;opacity:.8">'+esc(venue)+'</div>':"")+'</div></div>';
-
-  var ke=(d.keyEvents||[]).filter(function(e){return e.type&&e.type.type;});
-  var goals=ke.filter(function(e){return e.scoringPlay;});
-  var cards=ke.filter(function(e){return /card/i.test(e.type.type)&&!e.scoringPlay;});
-  var subs=ke.filter(function(e){return /substitution/i.test(e.type.type);});
-
-  function evLine(e,icon,cls){
-    var who=(e.participants&&e.participants[0]&&e.participants[0].athlete&&e.participants[0].athlete.displayName)||"";
-    var second=(e.participants&&e.participants[1]&&e.participants[1].athlete&&e.participants[1].athlete.displayName)||"";
-    var team=e.team?teamName(e.team):"";
-    var sub=team+(second?" ← "+second:"");
-    return '<div class="tlrow '+(cls||"")+'"><div class="min">'+esc((e.clock&&e.clock.displayValue)||"")+'</div>'
-      +'<div class="node">'+icon+'</div>'
-      +'<div class="who"><b>'+esc(who||team)+'</b>'+(sub?'<small>'+esc(sub)+'</small>':"")+'</div></div>';
-  }
-  if(goals.length){
-    html+='<div class="sec view"><h3>'+SVG.ball+'الأهداف</h3><div class="tl">';
-    goals.forEach(function(e){html+=evLine(e,SVG.ball,"goal");});
+    +'<div class="mhalf">'+esc(half)+'</div>'
+    +'<div class="mtabs" id="mtabs">'+MTABS.map(function(t){return '<button data-tab="'+t[0]+'"'+(state.matchTab===t[0]?' class="on"':"")+'>'+t[1]+'</button>';}).join("")+'</div>'
+    +'<div id="mbody"></div>';
+  document.getElementById("main").innerHTML=html;
+  document.getElementById("shareBtn").onclick=shareMatch;
+  document.getElementById("bellBtn2").onclick=showBell;
+  document.querySelectorAll("#mtabs button").forEach(function(b){
+    b.onclick=function(){
+      state.matchTab=b.getAttribute("data-tab");
+      document.querySelectorAll("#mtabs button").forEach(function(x){x.classList.toggle("on",x===b);});
+      renderTab(state.matchTab);
+    };
+  });
+  if(!state.matchTab)state.matchTab="events";
+  renderTab(state.matchTab);
+  startClock();
+  checkVar(d,state.matchId);
+}
+function renderTab(t){
+  var d=state.matchData||{}, body=document.getElementById("mbody");
+  if(!body)return;
+  var c=((d.header||{}).competitions||[])[0]||{};
+  var comps=c.competitors||[];
+  var home=comps.filter(function(x){return x.homeAway==="home";})[0]||comps[0];
+  var away=comps.filter(function(x){return x.homeAway==="away";})[0]||comps[1];
+  var hc=(home&&home.team&&home.team.color)?"#"+home.team.color:"#1f6feb";
+  var ac=(away&&away.team&&away.team.color)?"#"+away.team.color:"#f97316";
+  if(t==="events"){
+    var ke=(d.keyEvents||[]).filter(function(e){return e.type&&e.type.type;});
+    if(!ke.length){body.innerHTML=emptyBox("مفيش أحداث متاحة لسه");return;}
+    var html='<div class="sec view"><div class="tl">';
+    ke.slice().reverse().forEach(function(e){
+      var tt=(e.type.text||""), tl=(e.type.type||"");
+      var icon=SVG.ball,cls="goal";
+      if(/yellow/i.test(tl)){icon=SVG.card;cls="yellow";}
+      else if(/red/i.test(tl)){icon=SVG.card;cls="red";}
+      else if(/substitution/i.test(tl)){icon=SVG.sub;cls="sub";}
+      else if(/kickoff|start|end|halftime|delay/i.test(tl)){icon=SVG.ball;cls="sub";}
+      else if(!e.scoringPlay){icon=SVG.stats;cls="sub";}
+      var who=(e.participants&&e.participants[0]&&e.participants[0].athlete&&e.participants[0].athlete.displayName)||tt;
+      var team=e.team?teamName(e.team):"";
+      var second=(e.participants&&e.participants[1]&&e.participants[1].athlete&&e.participants[1].athlete.displayName)||"";
+      html+='<div class="tlrow '+cls+'"><div class="min">'+esc((e.clock&&e.clock.displayValue)||"")+'</div>'
+        +'<div class="node">'+icon+'</div>'
+        +'<div class="who"><b>'+esc(who)+'</b><small>'+esc(team+(second?" ← "+second:""))+'</small></div></div>';
+    });
     html+='</div></div>';
+    body.innerHTML=html;
+    return;
   }
-  if(cards.length){
-    html+='<div class="sec view"><h3>'+SVG.card+'البطاقات</h3><div class="tl">';
-    cards.forEach(function(e){var rd=/red|second/i.test(e.type.type);html+=evLine(e,SVG.card,rd?"red":"yellow");});
-    html+='</div></div>';
+  if(t==="details"){
+    var gi=d.gameInfo||{},ven=gi.venue||{},addr=ven.address||{};
+    var rows=[["الملعب",ven.fullName||"—"],["المدينة",[addr.city,addr.country].filter(Boolean).join(", ")||"—"],["الحضور",gi.attendance?String(gi.attendance):"—"],["الحكم",((gi.officials||[])[0]||{}).displayName||"—"],["وقت البداية",fmtTime(c.date||Date.now())],["القناة",((d.broadcasts||[])[0]||{}).names?((d.broadcasts||[])[0].names.join(", ")):"—"]];
+    body.innerHTML='<div class="sec view">'+rows.map(function(r){return '<div class="dl"><span>'+r[0]+'</span><b>'+esc(r[1])+'</b></div>';}).join("")+'</div>';
+    return;
   }
-  if(subs.length){
-    html+='<div class="sec view"><h3>'+SVG.sub+'التبديلات</h3><div class="tl">';
-    subs.forEach(function(e){html+=evLine(e,SVG.sub,"sub");});
-    html+='</div></div>';
+  if(t==="lineup"){
+    var ros=d.rosters||[];
+    if(ros.length<2||!((ros[0].roster||[]).length)){body.innerHTML=emptyBox("التشكيلة مش متاحة للماتش ده");return;}
+    function side(r){
+      var stt=(r.roster||[]).filter(function(p){return p.starter;});
+      var sb=(r.roster||[]).filter(function(p){return !p.starter;});
+      var h='<div class="lu2"><div class="frm">'+esc(r.formation||"التشكيل")+'</div><h5>الأساسيون ('+stt.length+')</h5>';
+      stt.forEach(function(p){h+='<div class="p"><em>'+esc((p.position&&p.position.abbreviation)||"")+'</em>'+esc(p.athlete.displayName)+'</div>';});
+      h+='<h5>البدلاء ('+sb.length+')</h5>';
+      sb.forEach(function(p){h+='<div class="p"><em>'+esc((p.position&&p.position.abbreviation)||"")+'</em>'+esc(p.athlete.displayName)+'</div>';});
+      return h+'</div>';
+    }
+    body.innerHTML='<div class="sec view"><h3>'+crest(home)+esc(teamName(home))+'</h3>'+side(ros[0])+'</div><div class="sec view"><h3>'+crest(away)+esc(teamName(away))+'</h3>'+side(ros[1])+'</div>';
+    return;
   }
-  var bt=(d.boxscore&&d.boxscore.teams)||[];
-  if(bt.length>=2){
-    var A=statMap(bt[0]),B=statMap(bt[1]);
-    var rows="";
-    STATS.forEach(function(s){
-      var name=s[0],label=s[1];
+  if(t==="stats"){
+    var bt=(d.boxscore&&d.boxscore.teams)||[];
+    if(bt.length<2){body.innerHTML=emptyBox("الإحصائيات مش متاحة");return;}
+    var A=statMap(bt[0]),B=statMap(bt[1]),rows2="";
+    STATS.forEach(function(sx){
+      var name=sx[0],label=sx[1];
       if(A[name]==null&&B[name]==null)return;
       var hv=pctOf(name,A[name]||"0"),av=pctOf(name,B[name]||"0");
       if(name==="passPct"){
@@ -939,21 +1056,57 @@ function drawMatch(d){
       }
       var hn=parseFloat(String(hv).replace("%",""))||0,an=parseFloat(String(av).replace("%",""))||0;
       var tot=hn+an,hp=tot?(hn/tot*100):0,ap2=tot?(an/tot*100):0;
-      rows+='<div class="strow"><div class="v">'+esc(arNum(hv))+'</div><div class="mid"><div class="lbl">'+label+'</div>'
+      rows2+='<div class="strow"><div class="v">'+esc(arNum(hv))+'</div><div class="mid"><div class="lbl">'+label+'</div>'
         +'<div class="track"><i class="h" style="width:'+hp.toFixed(1)+'%;background:'+esc(hc)+'"></i><i class="a" style="width:'+ap2.toFixed(1)+'%;background:'+esc(ac)+'"></i></div></div>'
         +'<div class="v">'+esc(arNum(av))+'</div></div>';
     });
-    if(rows)html+='<div class="sec view"><h3>'+SVG.stats+'الإحصائيات</h3>'+rows+'</div>';
+    body.innerHTML=rows2?('<div class="sec view">'+rows2+'</div>'):emptyBox("الإحصائيات مش متاحة");
+    return;
   }
-  var ros=d.rosters||[];
-  if(ros.length>=2){
-    var lh='',la='';
-    (ros[0].roster||[]).filter(function(p){return p.starter;}).forEach(function(p){lh+='<li><em>'+esc((p.position&&p.position.abbreviation)||"")+'</em>'+esc(p.athlete.displayName)+'</li>';});
-    (ros[1].roster||[]).filter(function(p){return p.starter;}).forEach(function(p){la+='<li><em>'+esc((p.position&&p.position.abbreviation)||"")+'</em>'+esc(p.athlete.displayName)+'</li>';});
-    if(lh||la)html+='<div class="sec view"><h3>'+SVG.team+'التشكيل الأساسي</h3><div class="lu"><div><h4>'+esc(teamName(home))+'</h4><ul>'+lh+'</ul></div><div><h4>'+esc(teamName(away))+'</h4><ul>'+la+'</ul></div></div></div>';
+  if(t==="table"){
+    body.innerHTML='<div class="skel"></div><div class="skel"></div>';
+    if(!state.matchLeague){body.innerHTML=emptyBox("الترتيب مش متاح للبطولة دي");return;}
+    fetch("https://site.api.espn.com/apis/v2/sports/soccer/"+state.matchLeague+"/standings",{cache:"no-store"}).then(function(r){return r.json();}).then(function(j){
+      var ch=(j.children||[])[0]||{},ent=((ch.standings||{}).entries)||[];
+      if(!ent.length){body.innerHTML=emptyBox("الترتيب مش متاح");return;}
+      var ids=[home&&home.team.id,away&&away.team.id].map(String);
+      var rows3=ent.map(function(e,idx){
+        var sm={};(e.stats||[]).forEach(function(x){sm[x.name]=x.displayValue;});
+        var me=ids.indexOf(String(e.team.id))>-1;
+        return '<tr class="'+(me?"me":"")+'"><td>'+esc(arNum(sm.rank||idx+1))+'</td><td class="nm">'+esc(teamName(e.team))+'</td><td>'+esc(arNum(sm.gamesPlayed||""))+'</td><td>'+esc(arNum(sm.wins||""))+'</td><td>'+esc(arNum(sm.ties||""))+'</td><td>'+esc(arNum(sm.losses||""))+'</td><td>'+esc(arNum(sm.points||""))+'</td></tr>';
+      }).join("");
+      body.innerHTML='<div class="sec view"><table class="tbl"><thead><tr><th>#</th><th style="text-align:right">الفريق</th><th>لعب</th><th>ف</th><th>ت</th><th>خ</th><th>نقاط</th></tr></thead><tbody>'+rows3+'</tbody></table></div>';
+      var meRow=body.querySelector("tr.me"); if(meRow&&meRow.scrollIntoView)meRow.scrollIntoView({block:"center"});
+    }).catch(function(){body.innerHTML=emptyBox("مش قادر أجيب الترتيب");});
+    return;
   }
-  html+='<div class="note">كل الأرقام من ESPN · أي إحصائية مش موجودة عندهم مش بنعرضها.</div>';
-  document.getElementById("main").innerHTML=html;
+  if(t==="scorers"){
+    body.innerHTML='<div class="skel"></div><div class="skel"></div>';
+    if(!state.matchLeague){body.innerHTML=emptyBox("الهدافين مش متاحين للبطولة دي");return;}
+    fetch("https://site.api.espn.com/apis/site/v2/sports/soccer/"+state.matchLeague+"/statistics",{cache:"no-store"}).then(function(r){return r.json();}).then(function(j){
+      var groups=j.stats||[];
+      function table(name,title){
+        var g=groups.filter(function(x){return x.name===name;})[0];
+        var L=((g&&g.leaders)||[]).slice(0,10);
+        if(!L.length)return "";
+        var rr=L.map(function(x,i){return '<tr><td>'+esc(arNum(i+1))+'</td><td class="nm">'+esc(x.athlete.displayName)+'</td><td>'+esc(arNum(String(x.value)))+'</td></tr>';}).join("");
+        return '<div class="sec view"><h3>'+title+'</h3><table class="tbl"><thead><tr><th>#</th><th style="text-align:right">اللاعب</th><th>العدد</th></tr></thead><tbody>'+rr+'</tbody></table></div>';
+      }
+      var html=table("goalsLeaders","الهدافون")+table("assistsLeaders","صنّاع الأهداف");
+      body.innerHTML=html||emptyBox("مفيش بيانات هدافين");
+    }).catch(function(){body.innerHTML=emptyBox("مش قادر أجيب الهدافين");});
+    return;
+  }
+  if(t==="news"){
+    var arts=((d.news||{}).articles)||[];
+    if(!arts.length){body.innerHTML=emptyBox("مفيش أخبار للماتش ده");return;}
+    body.innerHTML='<div class="sec view">'+arts.slice(0,15).map(function(a){
+      var img=(((a.images||[])[0])||{}).url||"";
+      var lk=(a.links&&((a.links.web||{}).href||(a.links.mobile||{}).href))||"";
+      return '<a class="news" href="'+esc(lk)+'" target="_blank" rel="noopener">'+(img?'<img src="'+esc(img)+'" alt="" loading="lazy" onerror="this.style.display=\'none\'">':"")+'<div class="tx"><b>'+esc(a.headline||"")+'</b><small>'+esc(fmtWhen(new Date(a.published||Date.now())))+'</small></div></a>';
+    }).join("")+'</div>';
+    return;
+  }
 }
 
 /* ===== الإعدادات ===== */
