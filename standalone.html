@@ -9,9 +9,9 @@
 <link id="fontlink" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap">
 <style>
 :root{
-  --bg:#0b1220; --card:#131c2c; --card2:#18243a; --line:#1f2f47;
+  --bg:#0B1220; --card:#131C31; --card2:#18233A; --line:#1F2A44;
   --txt:#eef3fb; --dim:#8ea2bd; --dim2:#61748e;
-  --accent:#22c55e; --accent2:#0e7a3c; --red:#ef4444; --amber:#f59e0b;
+  --accent:#00D9A3; --accent2:#0A8F6B; --red:#ef4444; --amber:#f59e0b;
   --font:"Cairo",system-ui,-apple-system,"Segoe UI",Tahoma,"Noto Sans Arabic",Arial,sans-serif;
   --radius:16px;
 }
@@ -205,6 +205,33 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom))}
 .pmeta{display:flex;justify-content:space-between;font-size:11.5px;color:var(--dim);margin-top:7px;gap:8px}
 .pmeta b{color:#fff}
 
+
+/* ===== ستايل الكروت الجديد ===== */
+.m{padding:12px 10px;gap:4px}
+.m .side{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;min-width:0;position:relative}
+.m .side .crest{width:40px;height:40px}
+.m .side .nm{font-size:12px;text-align:center;line-height:1.25;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#dce8f7}
+.m .sc2{flex:0 0 24px;text-align:center;font-size:20px;font-weight:800;font-variant-numeric:tabular-nums;color:#fff}
+.m .ring{position:relative;width:56px;height:56px;display:grid;place-items:center;flex:0 0 auto}
+.m .ring svg{position:absolute;inset:0;transform:rotate(-90deg)}
+.m .ring b{font-size:13px;font-weight:800;color:var(--accent);font-variant-numeric:tabular-nums}
+.m .ring .ball{position:absolute;width:7px;height:7px;border-radius:50%;background:#fff;box-shadow:0 0 0 2px var(--accent)}
+.m .pill{background:var(--card2);border:1px solid var(--line);border-radius:999px;padding:5px 10px;font-size:11.5px;white-space:nowrap;font-variant-numeric:tabular-nums;color:#cfe0f5}
+.m .ftlbl{font-size:11px;color:var(--dim2);font-weight:700}
+.m .badgecard{position:absolute;top:-1px;inset-inline-end:2px;width:7px;height:10px;border-radius:2px;box-shadow:0 0 0 1px rgba(0,0,0,.35)}
+.lhead{cursor:pointer;user-select:none}
+.lhead .star{width:15px;height:15px;color:var(--accent);opacity:.9}
+.lhead .chev{margin-inline-start:auto;color:var(--dim2);transition:transform .2s}
+.lhead.closed .chev{transform:rotate(180deg)}
+.dtitle{font-size:14.5px;font-weight:700;color:#fff;padding:2px 2px 0;text-align:right}
+.hicons{display:flex;gap:8px}
+.searchrow{display:flex;gap:8px;padding:0 0 8px}
+.searchrow input{flex:1;background:var(--card);border:1px solid var(--line);border-radius:12px;color:var(--txt);font-family:inherit;font-size:13px;padding:9px 12px;outline:none}
+.sheet{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:40;display:grid;place-items:end center}
+.sheet .box{background:var(--card);border:1px solid var(--line);border-radius:18px 18px 0 0;padding:16px;width:100%;max-width:640px}
+.sheet h4{margin:0 0 8px;font-size:14px}
+.sheet p{margin:0 0 12px;font-size:12.5px;color:var(--dim);line-height:1.6}
+
 </style>
 </head>
 <body>
@@ -215,15 +242,20 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom))}
       <div><h1>دقيقة ٩٠</h1><div class="sub">ماتشات ونتايج</div></div>
     </a>
     <div class="spacer"></div>
-    <button class="iconbtn" id="refresh" aria-label="تحديث">
-      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>
-    </button>
-    <a class="iconbtn" href="#/settings" aria-label="الإعدادات">
-      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1.08-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.6h.09A1.65 1.65 0 0 0 10.6 3V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9v.09a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
-    </a>
+    <div class="hicons">
+      <button class="iconbtn" id="searchBtn" aria-label="بحث">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+      </button>
+      <button class="iconbtn" id="bellBtn" aria-label="الإشعارات" style="position:relative">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 8-3 8h18s-3-1-3-8"/><path d="M13.7 20a2 2 0 0 1-3.4 0"/></svg>
+        <span style="position:absolute;top:7px;inset-inline-end:8px;width:7px;height:7px;border-radius:50%;background:#ef4444"></span>
+      </button>
+    </div>
   </div>
+  <div class="dtitle" id="dtitle"></div>
   <div id="strip">
     <div class="dates" id="dates"></div>
+    <div class="searchrow" id="searchrow" style="display:none"><input id="q" placeholder="دوّر على فريق..." autocomplete="off"></div>
     <div class="filters" id="filters">
       <button class="f on" data-f="all">الكل</button>
       <button class="f" data-f="live">مباشر<span class="cnt" id="clive"></span></button>
@@ -496,9 +528,18 @@ function normalize(json,key){
     var home=null,away=null;
     c.competitors.forEach(function(t){if(t.homeAway==="home")home=t;else if(t.homeAway==="away")away=t;if(t.team&&t.team.id&&t.team.logo)LOGOS[t.team.id]=t.team.logo;});
     if(!home||!away){home=c.competitors[0];away=c.competitors[1];}
+    var cards={h:{y:0,r:0},a:{y:0,r:0}};
+    (c.details||[]).forEach(function(dt){
+      var tt=((dt.type&&dt.type.text)||"").toLowerCase();
+      var tid=(dt.team&&dt.team.id)||"";
+      var side=(home&&home.team&&String(home.team.id)===String(tid))?"h":((away&&away.team&&String(away.team.id)===String(tid))?"a":null);
+      if(!side)return;
+      if(tt.indexOf("red")>-1)cards[side].r++;
+      else if(tt.indexOf("yellow")>-1)cards[side].y++;
+    });
     var slug=(e.season&&e.season.slug)||"";
     var sk=slugKey(slug);
-    out.push({id:e.id,league:c.altGameNote||slug||"",leagueBase:baseLeague(c.altGameNote||slug||""),slug:sk,leagueAr:SLUG[sk]||"",date:d,state:ty.state||"pre",period:st.period||0,detail:ty.detail||ty.shortDetail||"",clock:st.displayClock||"",home:home,away:away,odds:(c.odds&&c.odds[0])||null});
+    out.push({id:e.id,league:c.altGameNote||slug||"",leagueBase:baseLeague(c.altGameNote||slug||""),slug:sk,leagueAr:SLUG[sk]||"",date:d,state:ty.state||"pre",period:st.period||0,detail:ty.detail||ty.shortDetail||"",clock:st.displayClock||"",home:home,away:away,cards:cards,odds:(c.odds&&c.odds[0])||null});
   });
   return out;
 }
@@ -597,8 +638,16 @@ function load(silent){
 function setLoading(){if(state.data&&Object.keys(state.data).length)return;document.getElementById("main").innerHTML='<div class="skel"></div><div class="skel"></div><div class="skel"></div><div class="skel"></div>';}
 function filtered(){
   var f=state.filter,want=f==="live"?"in":f;
+  var q=(state.q||"").trim().toLowerCase();
   return (state.data||[]).map(function(g){
-    var ms=g.matches.filter(function(m){return f==="all"||m.state===want;});
+    var ms=g.matches.filter(function(m){
+      if(f!=="all"&&m.state!==want)return false;
+      if(q){
+        var a=(teamName(m.home)||"").toLowerCase(),b=(teamName(m.away)||"").toLowerCase();
+        if(a.indexOf(q)<0&&b.indexOf(q)<0)return false;
+      }
+      return true;
+    });
     return {league:g.league,matches:ms};
   }).filter(function(g){return g.matches.length;});
 }
@@ -612,17 +661,51 @@ function renderDates(){
     html+='<button class="day'+(k===state.date?" on":"")+(k===today?" today":"")+'" data-d="'+k+'"><b>'+d.getUTCDate()+'</b><span>'+label+'</span></button>';
   }
   el.innerHTML=html;
+  var dt=document.getElementById("dtitle");
+  if(dt){
+    var d0=keyToDate(state.date);
+    var dn=["الأحد","الاتنين","التلات","الأربع","الخميس","الجمعة","السبت"][d0.getUTCDay()];
+    dt.textContent=dn+"، "+d0.getUTCDate()+"/"+(d0.getUTCMonth()+1)+"/"+d0.getUTCFullYear();
+  }
+}
+function ringSVG(min,label){
+  var p=Math.max(0,Math.min(1,(min||0)/90));
+  var r=25,c=2*Math.PI*r,off=c*(1-p);
+  return '<div class="ring">'
+    +'<svg width="56" height="56" viewBox="0 0 56 56">'
+    +'<circle cx="28" cy="28" r="'+r+'" fill="none" stroke="#1F2A44" stroke-width="3"/>'
+    +'<circle cx="28" cy="28" r="'+r+'" fill="none" stroke="var(--accent)" stroke-width="3" stroke-linecap="round" stroke-dasharray="'+c.toFixed(1)+'" stroke-dashoffset="'+off.toFixed(1)+'"/>'
+    +'</svg>'
+    +'<div class="rot" style="position:absolute;inset:0;transform:rotate('+(p*360).toFixed(0)+'deg)"><i class="ball" style="top:2px;left:50%;margin-left:-3.5px;position:absolute"></i></div>'
+    +'<b>'+esc(label||(min+"'"))+'</b></div>';
+}
+function teamSide(m,which){
+  var t=which==="h"?m.home:m.away;
+  var c=m.cards?m.cards[which]:null;
+  var badge="";
+  if(c&&c.r>0)badge='<span class="badgecard" style="background:#ef4444"></span>';
+  else if(c&&c.y>0)badge='<span class="badgecard" style="background:#f5c542"></span>';
+  return '<div class="side">'+badge+crest(t)+'<span class="nm">'+esc(teamName(t))+'</span></div>';
 }
 function matchHTML(m){
   var s=statusOf(m),sc=scoreOf(m);
-  var hWin=m.state!=="pre"&&m.home.winner===true,aWin=m.state!=="pre"&&m.away.winner===true;
   var hc=m.home.team.color?"#"+m.home.team.color:"#2b6cb0";
-  var hl=crest(m.home),al=crest(m.away);
+  var center,showScore=(m.state!=="pre");
+  if(m.state==="in"){
+    var mm=parseInt(String(m.clock||"").replace(/[^0-9].*$/,""),10); if(isNaN(mm))mm=0;
+    center=ringSVG(mm,String(m.clock||""));
+  } else if(m.state==="pre"){
+    center='<div class="pill">'+esc(arNum(s.time))+'</div>';
+  } else {
+    center='<div class="ftlbl">انتهت</div>';
+  }
   return '<div class="m" data-id="'+m.id+'"><span class="bar" style="background:'+esc(hc)+'"></span>'
-    +'<div class="st"><div class="t '+s.cls+'">'+esc(arNum(s.time))+'</div>'+(s.note?'<div class="'+(s.cls==="post"?"ft":"mnt")+'">'+esc(s.note)+'</div>':"")+'</div>'
-    +'<div class="teams"><div class="tm'+(hWin?" win":"")+'">'+hl+'<span class="nm">'+esc(teamName(m.home))+'</span></div>'
-    +'<div class="tm'+(aWin?" win":"")+'">'+al+'<span class="nm">'+esc(teamName(m.away))+'</span></div></div>'
-    +'<div class="sc"><div class="'+(hWin?"win":(m.state==="in"?"live":""))+'">'+esc(arNum(sc.h))+'</div><div class="'+(aWin?"win":(m.state==="in"?"live":""))+'">'+esc(arNum(sc.a))+'</div></div></div>';
+    +teamSide(m,"h")
+    +(showScore?'<div class="sc2">'+esc(arNum(sc.h))+'</div>':"")
+    +center
+    +(showScore?'<div class="sc2">'+esc(arNum(sc.a))+'</div>':"")
+    +teamSide(m,"a")
+    +'</div>';
 }
 function renderList(){
   state.view="list";
@@ -638,15 +721,27 @@ function renderList(){
   if(!groups.length){ if(!state.err) html+='<div class="empty view"><div class="ico">'+SVG.ballBig+'</div><h4>مفيش ماتشات '+(state.filter==="live"?"شغالة دلوقتي":(state.filter==="pre"?"جاية":"في اليوم ده"))+'</h4><p style="font-size:12px;color:#61748e">جرّب يوم تاني من شريط الأيام فوق</p></div>'; }
   else{
     groups.forEach(function(g){
-      html+='<section class="league"><div class="lhead"><span class="dot"></span><h2>'+esc(lgName(g.league))+'</h2><span class="n">'+g.matches.length+' ماتش</span></div><div class="card">';
-      g.matches.forEach(function(m){html+=matchHTML(m);});
-      html+='</div></section>';
+      var closed=state.collapsed&&state.collapsed[g.league];
+      html+='<section class="league"><div class="lhead'+(closed?" closed":"")+'" data-lg="'+esc(g.league)+'"><span class="dot"></span><h2>'+esc(g.league)+'</h2>'
+        +'<svg class="star" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z"/></svg>'
+        +'<span class="n">'+g.matches.length+' ماتش</span>'
+        +'<svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 15l6-6 6 6"/></svg></div>';
+      if(!closed){ html+='<div class="card">'; g.matches.forEach(function(m){html+=matchHTML(m);}); html+='</div>'; }
+      html+='</section>';
     });
   }
   main.innerHTML=html;
   document.getElementById("updated").textContent=state.updated?"آخر تحديث: "+new Intl.DateTimeFormat("ar-EG-u-nu-latn",{timeZone:TZ,hour:"2-digit",minute:"2-digit",hour12:true}).format(state.updated):"—";
   document.querySelectorAll(".day").forEach(function(b){b.onclick=function(){state.date=b.getAttribute("data-d");state.data={};state.filter="all";document.querySelectorAll(".f").forEach(function(x){x.classList.toggle("on",x.getAttribute("data-f")==="all");});load();};});
   var goalsScored=0;
+  document.querySelectorAll(".lhead").forEach(function(h){
+    h.onclick=function(){
+      var k=h.getAttribute("data-lg");
+      if(!state.collapsed)state.collapsed={};
+      state.collapsed[k]=!state.collapsed[k];
+      renderList();
+    };
+  });
   document.querySelectorAll(".m").forEach(function(el){
     el.onclick=function(){location.hash="#/m/"+el.getAttribute("data-id");};
     var id=el.getAttribute("data-id");
@@ -1041,6 +1136,23 @@ document.addEventListener("visibilitychange",function(){
     schedule();
   }else if(timer){clearTimeout(timer);timer=null;}
 });
+document.getElementById("searchBtn").onclick=function(){
+  var r=document.getElementById("searchrow");
+  var open=(r.style.display==="none");
+  r.style.display=open?"flex":"none";
+  if(open){document.getElementById("q").focus();}
+  else{state.q="";document.getElementById("q").value="";if(state.view==="list")renderList();}
+};
+document.getElementById("q").oninput=function(){state.q=this.value;if(state.view==="list")renderList();};
+document.getElementById("bellBtn").onclick=function(){
+  var el=document.createElement("div");
+  el.className="sheet";
+  el.innerHTML='<div class="box"><h4>الإشعارات</h4><p>صوت الجول بيشتغل والتطبيق مفتوح أول ما أي نتيجة تتغير. الإشعارات والتطبيق مقفول محتاجة سيرفر — لسه مش متفعّلة.</p><div style="display:flex;gap:8px"><button class="btn acc" id="goSet" style="flex:1">إعدادات الصوت</button><button class="btn" id="closeSheet" style="flex:1">تمام</button></div></div>';
+  document.body.appendChild(el);
+  el.onclick=function(e){if(e.target===el)el.remove();};
+  el.querySelector("#closeSheet").onclick=function(){el.remove();};
+  el.querySelector("#goSet").onclick=function(){el.remove();location.hash="#/settings";};
+};
 window.addEventListener("hashchange",route);
 state.date=dayKey(new Date());
 route();
