@@ -797,9 +797,9 @@ function drawMatch(d){
         else{hv=Math.round(parseFloat(A[name]||0)*100)+"%";av=Math.round(parseFloat(B[name]||0)*100)+"%";}
       }
       var hn=parseFloat(String(hv).replace("%",""))||0,an=parseFloat(String(av).replace("%",""))||0;
-      var tot=hn+an,hp=tot?(hn/tot*100):50;
+      var tot=hn+an,hp=tot?(hn/tot*100):0,ap2=tot?(an/tot*100):0;
       rows+='<div class="strow"><div class="v">'+esc(arNum(hv))+'</div><div class="mid"><div class="lbl">'+label+'</div>'
-        +'<div class="track"><i class="h" style="width:'+hp.toFixed(1)+'%;background:'+esc(hc)+'"></i><i class="a" style="width:'+(100-hp).toFixed(1)+'%;background:'+esc(ac)+'"></i></div></div>'
+        +'<div class="track"><i class="h" style="width:'+hp.toFixed(1)+'%;background:'+esc(hc)+'"></i><i class="a" style="width:'+ap2.toFixed(1)+'%;background:'+esc(ac)+'"></i></div></div>'
         +'<div class="v">'+esc(arNum(av))+'</div></div>';
     });
     if(rows)html+='<div class="sec view"><h3>'+SVG.stats+'الإحصائيات</h3>'+rows+'</div>';
