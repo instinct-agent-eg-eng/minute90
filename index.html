@@ -647,6 +647,11 @@ function drawMatch(d){
       var name=s[0],label=s[1];
       if(A[name]==null&&B[name]==null)return;
       var hv=pctOf(name,A[name]||"0"),av=pctOf(name,B[name]||"0");
+      if(name==="passPct"){
+        var ah=parseFloat(A.accuratePasses),th=parseFloat(A.totalPasses),aa=parseFloat(B.accuratePasses),ta=parseFloat(B.totalPasses);
+        if(th&&ta){hv=Math.round(ah/th*100)+"%";av=Math.round(aa/ta*100)+"%";}
+        else{hv=Math.round(parseFloat(A[name]||0)*100)+"%";av=Math.round(parseFloat(B[name]||0)*100)+"%";}
+      }
       var hn=parseFloat(String(hv).replace("%",""))||0,an=parseFloat(String(av).replace("%",""))||0;
       var tot=hn+an,hp=tot?(hn/tot*100):50;
       rows+='<div class="strow"><div class="v">'+esc(hv)+'</div><div class="mid"><div class="lbl">'+label+'</div>'
