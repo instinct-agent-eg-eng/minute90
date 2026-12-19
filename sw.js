@@ -1,5 +1,5 @@
 /* دقيقة ٩٠ — service worker */
-var VERSION = "m90-v3";
+var VERSION = "m90-v4";
 var SHELL = ["./", "index.html", "manifest.webmanifest", "icon-192.png", "icon-512.png"];
 
 self.addEventListener("install", function (e) {
@@ -30,6 +30,16 @@ self.addEventListener("fetch", function (e) {
   }
 
   if (url.origin === location.origin) {
+    if (req.mode === "navigate") {
+      e.respondWith(
+        fetch(req).then(function (res) {
+          var copy = res.clone();
+          caches.open(VERSION).then(function (c) { c.put(req, copy); });
+          return res;
+        }).catch(function () { return caches.match(req).then(function (h) { return h || caches.match("index.html"); }); })
+      );
+      return;
+    }
     e.respondWith(
       caches.match(req).then(function (hit) {
         return hit || fetch(req).then(function (res) {
