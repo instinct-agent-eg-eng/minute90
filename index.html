@@ -463,8 +463,9 @@ function esc(s){ return String(s==null?"":s).replace(/[&<>"']/g,function(c){retu
 function filtered(){
   var groups = state.data || [];
   var f = state.filter;
+  var want = f==="live" ? "in" : f;
   return groups.map(function(g){
-    var ms = g.matches.filter(function(m){ return f==="all" || m.state===f; });
+    var ms = g.matches.filter(function(m){ return f==="all" || m.state===want; });
     return {league:g.league, matches:ms};
   }).filter(function(g){ return g.matches.length; });
 }
