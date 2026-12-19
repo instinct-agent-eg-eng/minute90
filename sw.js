@@ -1,5 +1,5 @@
 /* دقيقة ٩٠ — service worker */
-var VERSION = "m90-v4";
+var VERSION = "m90-v5";
 var SHELL = ["./", "index.html", "manifest.webmanifest", "icon-192.png", "icon-512.png"];
 
 self.addEventListener("install", function (e) {
