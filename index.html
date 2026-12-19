@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>دقيقة ٩٠ — ماتشات ونتايج</title>
+<meta name="theme-color" content="#0b1220">
+<meta name="description" content="متابعة ماتشات ونتايج الكورة: نتايج مباشرة، مواعيد، ونتايج نهائية.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="دقيقة ٩٠">
+<link rel="icon" href="icon-192.png" sizes="192x192">
+<style>
+:root{
+  --bg:#0b1220; --bg2:#0f1829; --card:#141f33; --card2:#18243a;
+  --line:#1f2f47; --txt:#eef3fb; --dim:#8ea2bd; --dim2:#61748e;
+  --green:#22c55e; --green2:#16a34a; --red:#ef4444; --amber:#f59e0b;
+  --radius:16px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  background:radial-gradient(1200px 600px at 50% -10%, #16273f 0%, var(--bg) 55%) fixed;
+  color:var(--txt);
+  font-family:"Cairo","Tajawal",system-ui,-apple-system,"Segoe UI",Tahoma,"Noto Sans Arabic",Arial,sans-serif;
+  min-height:100vh;
+  padding-bottom:calc(24px + env(safe-area-inset-bottom));
+  -webkit-font-smoothing:antialiased;
+}
+header{
+  position:sticky;top:0;z-index:20;
+  background:linear-gradient(180deg,rgba(11,18,32,.98),rgba(11,18,32,.92));
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+  padding:calc(10px + env(safe-area-inset-top)) 14px 0;
+}
+.top{display:flex;align-items:center;gap:10px}
+.logo{display:flex;align-items:center;gap:9px;min-width:0}
+.badge{
+  width:38px;height:38px;border-radius:12px;flex:0 0 auto;
+  background:linear-gradient(145deg,#22c55e,#0e7a3c);
+  display:grid;place-items:center;font-weight:800;font-size:13px;color:#04140a;
+  box-shadow:0 6px 18px rgba(34,197,94,.25);
+  letter-spacing:-.5px;
+}
+h1{font-size:19px;margin:0;font-weight:800;letter-spacing:-.2px}
+.sub{font-size:11.5px;color:var(--dim);margin-top:-2px}
+.spacer{flex:1}
+.iconbtn{
+  width:38px;height:38px;border-radius:12px;border:1px solid var(--line);
+  background:var(--card);color:var(--txt);display:grid;place-items:center;
+  font-size:16px;cursor:pointer;transition:.15s;flex:0 0 auto;
+}
+.iconbtn:active{transform:scale(.94)}
+.iconbtn.spin svg{animation:spin .9s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.dates{display:flex;gap:8px;overflow-x:auto;padding:10px 0 8px;scrollbar-width:none}
+.dates::-webkit-scrollbar{display:none}
+.day{
+  flex:0 0 auto;border:1px solid var(--line);background:var(--card);
+  border-radius:12px;padding:6px 12px;min-width:62px;text-align:center;
+  cursor:pointer;color:var(--dim);transition:.15s;
+}
+.day b{display:block;font-size:14px;color:var(--txt);font-weight:700}
+.day span{font-size:10.5px;display:block;margin-top:1px}
+.day.on{background:linear-gradient(145deg,#1c8f4d,#0e6b39);border-color:#28a35c;color:#d8ffe6}
+.day.on b{color:#fff}
+.day.today:not(.on) b{color:var(--green)}
+.filters{display:flex;gap:6px;padding:0 0 10px;overflow-x:auto;scrollbar-width:none}
+.filters::-webkit-scrollbar{display:none}
+.f{
+  flex:0 0 auto;border:1px solid var(--line);background:transparent;color:var(--dim);
+  border-radius:999px;padding:5px 13px;font-size:12.5px;font-family:inherit;cursor:pointer;
+}
+.f.on{background:var(--txt);color:#0b1220;border-color:var(--txt);font-weight:700}
+.f .cnt{font-size:10.5px;opacity:.7;margin-inline-start:3px}
+main{padding:12px 12px 8px;max-width:640px;margin:0 auto}
+.livebar{
+  display:flex;align-items:center;gap:8px;background:rgba(239,68,68,.1);
+  border:1px solid rgba(239,68,68,.28);color:#ffd9d9;border-radius:12px;
+  padding:8px 12px;font-size:12.5px;margin-bottom:12px;
+}
+.pulse{width:8px;height:8px;border-radius:50%;background:var(--red);animation:p 1.6s infinite;flex:0 0 auto}
+@keyframes p{0%{box-shadow:0 0 0 0 rgba(239,68,68,.6)}70%{box-shadow:0 0 0 7px rgba(239,68,68,0)}100%{box-shadow:0 0 0 0 rgba(239,68,68,0)}}
+.league{margin:0 0 16px}
+.lhead{display:flex;align-items:center;gap:8px;padding:2px 4px 7px}
+.lhead .dot{width:4px;height:15px;border-radius:3px;background:linear-gradient(180deg,#22c55e,#0e7a3c)}
+.lhead h2{font-size:13.5px;margin:0;font-weight:700;color:#cfe0f5}
+.lhead .n{font-size:11px;color:var(--dim2);margin-inline-start:auto}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+.m{display:flex;align-items:center;gap:10px;padding:11px 12px;border-bottom:1px solid var(--line);cursor:pointer}
+.m:last-child{border-bottom:0}
+.m:active{background:var(--card2)}
+.st{flex:0 0 54px;text-align:center;font-variant-numeric:tabular-nums}
+.st .t{font-size:12.5px;font-weight:700;color:var(--dim)}
+.st .t.live{color:#ff7b7b}
+.st .mnt{font-size:10px;color:var(--dim2);margin-top:1px}
+.st .ft{font-size:11px;color:var(--dim2);margin-top:1px}
+.teams{flex:1;min-width:0;display:flex;flex-direction:column;gap:7px}
+.tm{display:flex;align-items:center;gap:8px;min-width:0}
+.tm img{width:20px;height:20px;object-fit:contain;flex:0 0 auto}
+.tm .nm{font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#dce8f7}
+.tm.win .nm{font-weight:700;color:#fff}
+.sc{flex:0 0 auto;display:flex;flex-direction:column;gap:7px;font-variant-numeric:tabular-nums;min-width:16px;text-align:center}
+.sc div{font-size:15px;font-weight:800;line-height:20px;color:#8ea2bd}
+.sc div.win{color:#fff}
+.sc div.live{color:#ff8a8a}
+.empty{text-align:center;padding:48px 20px;color:var(--dim)}
+.empty .big{font-size:34px;margin-bottom:10px}
+.empty p{margin:6px 0;font-size:13.5px}
+footer{text-align:center;color:var(--dim2);font-size:11px;padding:18px 12px 6px;line-height:1.7}
+.err{background:rgba(245,158,11,.12);border:1px solid rgba(245,158,11,.3);color:#ffe4b0;border-radius:12px;padding:10px 12px;font-size:12.5px;margin-bottom:12px}
+.skel{height:64px;border-radius:14px;background:linear-gradient(90deg,#141f33,#1b2a44,#141f33);background-size:200% 100%;animation:sk 1.2s infinite;margin-bottom:10px}
+@keyframes sk{0%{background-position:200% 0}100%{background-position:-200% 0}}
+@media (min-width:520px){ .tm .nm{font-size:14.5px} }
+</style>
+</head>
+<body>
+<header>
+  <div class="top">
+    <div class="logo">
+      <div class="badge">٩٠</div>
+      <div>
+        <h1>دقيقة ٩٠</h1>
+        <div class="sub">ماتشات ونتايج</div>
+      </div>
+    </div>
+    <div class="spacer"></div>
+    <button class="iconbtn" id="refresh" aria-label="تحديث">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>
+    </button>
+  </div>
+  <div class="dates" id="dates"></div>
+  <div class="filters" id="filters">
+    <button class="f on" data-f="all">الكل</button>
+    <button class="f" data-f="live">مباشر<span class="cnt" id="clive"></span></button>
+    <button class="f" data-f="pre">لسه جاي</button>
+    <button class="f" data-f="post">خلصت</button>
+  </div>
+</header>
+<main id="main">
+  <div class="skel"></div><div class="skel"></div><div class="skel"></div><div class="skel"></div>
+</main>
+<footer>
+  البيانات من ESPN · التوقيت بتوقيت القاهرة<br>
+  <span id="updated">—</span>
+</footer>
+<script>
+(function(){
+"use strict";
+var API = "https://site.api.espn.com/apis/site/v2/sports/soccer/all/scoreboard?dates=";
+var TZ = "Africa/Cairo";
+var DAY = 864e5;
+
+// أسماء البطولات بالعربي (مفتاح: اسم البطولة زي ما ESPN بيبعته)
+var LG = {
+  "English Premier League":"الدوري الإنجليزي الممتاز",
+  "EFL Championship":"دوري البطولة الإنجليزي",
+  "EFL League One":"الدوري الإنجليزي الدرجة الأولى",
+  "EFL League Two":"الدوري الإنجليزي الدرجة الثانية",
+  "National League":"الدوري الإنجليزي الوطني",
+  "Carabao Cup":"كأس الرابطة الإنجليزية",
+  "FA Cup":"كأس الاتحاد الإنجليزي",
+  "Community Shield":"الدرع الخيرية",
+  "LALIGA":"الدوري الإسباني",
+  "LALIGA 2":"الدوري الإسباني الدرجة الثانية",
+  "Copa del Rey":"كأس ملك إسبانيا",
+  "Supercopa de España":"السوبر الإسباني",
+  "Serie A":"الدوري الإيطالي",
+  "Italian Serie B":"الدوري الإيطالي الدرجة الثانية",
+  "Coppa Italia":"كأس إيطاليا",
+  "Bundesliga":"الدوري الألماني",
+  "2. Bundesliga":"الدوري الألماني الدرجة الثانية",
+  "DFB Pokal":"كأس ألمانيا",
+  "Ligue 1":"الدوري الفرنسي",
+  "Ligue 2":"الدوري الفرنسي الدرجة الثانية",
+  "Coupe de France":"كأس فرنسا",
+  "Eredivisie":"الدوري الهولندي",
+  "Keuken Kampioen Divisie":"الدوري الهولندي الدرجة الثانية",
+  "KNVB Beker":"كأس هولندا",
+  "Liga Portugal":"الدوري البرتغالي",
+  "Taca de Portugal":"كأس البرتغال",
+  "Turkish Super Lig":"الدوري التركي",
+  "Turkish Cup":"كأس تركيا",
+  "Belgian Pro League":"الدوري البلجيكي",
+  "Greek Super League":"الدوري اليوناني",
+  "SPFL Premiership":"الدوري الاسكتلندي الممتاز",
+  "SPFL Championship":"دوري اسكتلندا الدرجة الأولى",
+  "Scottish League Cup":"كأس الرابطة الاسكتلندية",
+  "UEFA Champions League":"دوري أبطال أوروبا",
+  "UEFA Europa League":"الدوري الأوروبي",
+  "UEFA Conference League":"دوري المؤتمر الأوروبي",
+  "UEFA Super Cup":"السوبر الأوروبي",
+  "UEFA Nations League":"دوري الأمم الأوروبية",
+  "CAF Champions League":"دوري أبطال أفريقيا",
+  "CAF Confederation Cup":"كأس الكونفدرالية الأفريقية",
+  "Africa Cup of Nations":"كأس الأمم الأفريقية",
+  "CAF Nations":"كأس الأمم الأفريقية",
+  "FIFA World Cup":"كأس العالم",
+  "FIFA Club World Cup":"كأس العالم للأندية",
+  "Intercontinental Cup":"كأس إنتركونتيننتال",
+  "Saudi Pro League":"الدوري السعودي للمحترفين",
+  "King Cup":"كأس خادم الحرمين الشريفين",
+  "Liga MX":"الدوري المكسيكي",
+  "MLS":"الدوري الأمريكي",
+  "Brazilian Serie A":"الدوري البرازيلي",
+  "Argentine Primera":"الدوري الأرجنتيني",
+  "South African Premiership":"الدوري الجنوب أفريقي",
+  "A-League Men":"الدوري الأسترالي",
+  "Indian Super League":"الدوري الهندي",
+  "Japanese J1 League":"الدوري الياباني",
+  "Norwegian Eliteserien":"الدوري النرويجي",
+  "Austrian Bundesliga":"الدوري النمساوي",
+  "Club Friendly":"مباريات ودية",
+  "Men's International Friendly":"مباريات دولية ودية",
+  "Women's Super League":"الدوري الإنجليزي للسيدات",
+  "UEFA Women's Champions League":"دوري أبطال أوروبا للسيدات",
+  "FIFA U-17 World Cup":"كأس العالم تحت 17",
+  "FIFA U-20 World Cup":"كأس العالم تحت 20"
+};
+
+// أسماء الفرق بالعربي (مفتاح: الاسم الإنجليزي من ESPN)
+var TM = {
+  // إنجلترا
+  "Arsenal":"أرسنال","Aston Villa":"أستون فيلا","AFC Bournemouth":"بورنموث","Brentford":"برينتفورد",
+  "Brighton & Hove Albion":"برايتون","Chelsea":"تشيلسي","Crystal Palace":"كريستال بالاس","Everton":"إيفرتون",
+  "Fulham":"فولهام","Ipswich Town":"إبسويتش تاون","Leeds United":"ليدز يونايتد","Leicester City":"ليستر سيتي",
+  "Liverpool":"ليفربول","Manchester City":"مانشستر سيتي","Manchester United":"مانشستر يونايتد",
+  "Newcastle United":"نيوكاسل يونايتد","Nottingham Forest":"نوتنجهام فورست","Sunderland":"سندرلاند",
+  "Tottenham Hotspur":"توتنهام","West Ham United":"وست هام يونايتد","Wolverhampton Wanderers":"وولفرهامبتون",
+  "Coventry City":"كوفنتري سيتي","Hull City":"هال سيتي","Burnley":"بيرنلي","Southampton":"ساوثهامبتون",
+  "Sheffield United":"شيفيلد يونايتد","Sheffield Wednesday":"شيفيلد وينزداي","Norwich City":"نوريتش سيتي",
+  "Watford":"واتفورد","Middlesbrough":"ميدلسبره","West Bromwich Albion":"وست بروميتش","Stoke City":"ستوك سيتي",
+  "Swansea City":"سوانزي","Cardiff City":"كارديف سيتي","Preston North End":"بريستون","Blackburn Rovers":"بلاكبيرن",
+  "Bristol City":"بريستول سيتي","Derby County":"ديربي كاونتي","Millwall":"ميلوول","Portsmouth":"بورتسموث",
+  "Queens Park Rangers":"كوينز بارك رينجرز","Birmingham City":"برمنجهام","Bolton Wanderers":"بولتون",
+  "Charlton Athletic":"تشارلتون","Lincoln City":"لينكولن","Wrexham":"ريكسهام","Luton Town":"لوتون تاون",
+  // إسبانيا
+  "Real Madrid":"ريال مدريد","Barcelona":"برشلونة","Atlético Madrid":"أتلتيكو مدريد","Athletic Club":"أتلتيك بلباو",
+  "Real Sociedad":"ريال سوسييداد","Real Betis":"ريال بيتيس","Sevilla":"إشبيلية","Villarreal":"فياريال",
+  "Valencia":"فالنسيا","Girona":"جيرونا","Celta Vigo":"سيلتا فيجو","Getafe":"خيتافي","Osasuna":"أوساسونا",
+  "Rayo Vallecano":"رايو فاييكانو","Espanyol":"إسبانيول","Mallorca":"مايوركا","Alavés":"ألافيس","Elche":"إلتشي",
+  "Levante":"ليفانتي","Cádiz":"قادش","Granada":"جرناطة","Real Zaragoza":"ريال سرقسطة","Sporting Gijón":"سبورتينج خيخون",
+  "Deportivo":"ديبورتيفو لاكورونيا","Málaga":"ملقا","Tenerife":"تنريفي","Eibar":"إيبار","Las Palmas":"لاس بالماس",
+  "Leganés":"ليجانيس","Real Oviedo":"ريال أوفييدو","Almería":"ألميريا","Castellón":"كاستيون","Albacete":"ألباسيتي",
+  "Real Valladolid":"بلد الوليد","Racing Santander":"راسينج سانتاندير","Burgos":"بورجوس","Mirandés":"ميرانديس",
+  // إيطاليا
+  "Juventus":"يوفنتوس","AC Milan":"ميلان","Internazionale":"إنتر ميلان","Napoli":"نابولي","AS Roma":"روما",
+  "Lazio":"لاتسيو","Atalanta":"أتالانتا","Fiorentina":"فيورنتينا","Bologna":"بولونيا","Torino":"تورينو",
+  "Udinese":"أودينيزي","Genoa":"جنوى","Cagliari":"كالياري","Como":"كومو","Lecce":"ليتشي","Parma":"بارما",
+  "Sassuolo":"ساسولو","Venezia":"فينيسيا","Monza":"مونزا","Frosinone":"فروزينوني","Empoli":"إمبولي",
+  "Sampdoria":"سامبدوريا","Palermo":"باليرمو","Pisa":"بيزا","Cremonese":"كريمونيزي","Hellas Verona":"هيلاس فيرونا",
+  "Benevento":"بينفينتو","Catanzaro":"كاتانزارو","Cesena":"تشيزينا","Modena":"مودينا","Padova":"بادوفا","Ascoli":"أسكولي",
+  // ألمانيا
+  "Bayern Munich":"بايرن ميونخ","Borussia Dortmund":"بوروسيا دورتموند","Bayer Leverkusen":"باير ليفركوزن",
+  "RB Leipzig":"لايبزيج","Eintracht Frankfurt":"آينتراخت فرانكفورت","VfB Stuttgart":"شتوتجارت","Werder Bremen":"فيردر بريمن",
+  "Borussia Mönchengladbach":"بوروسيا مونشنغلادباخ","SC Freiburg":"فرايبورج","TSG Hoffenheim":"هوفنهايم",
+  "Mainz":"ماينز","FC Augsburg":"أوجسبورج","FC Cologne":"كولن","Hamburg SV":"هامبورج","Schalke 04":"شالكه",
+  "1. FC Union Berlin":"يونيون برلين","VfL Wolfsburg":"فولفسبورج","St. Pauli":"سانت باولي","Hertha Berlin":"هيرتا برلين",
+  "1. FC Heidenheim 1846":"هايدنهايم","1. FC Nürnberg":"نورمبرج","Hannover 96":"هانوفر","Kaiserslautern":"كايزرسلاوترن",
+  "Karlsruher SC":"كارلسروه","VfL Bochum":"بوخوم","Arminia Bielefeld":"أرمينيا بيليفيلد","Dynamo Dresden":"دينامو دريسدن",
+  // فرنسا
+  "Paris Saint-Germain":"باريس سان جيرمان","Marseille":"مارسيليا","Lyon":"ليون","AS Monaco":"موناكو","Lille":"ليل",
+  "Nice":"نيس","Lens":"لانس","Stade Rennais":"رين","Stade de Reims":"ريمس","Strasbourg":"ستراسبورج","Nantes":"نانت",
+  "Montpellier":"مونبلييه","Toulouse":"تولوز","Brest":"بريست","Auxerre":"أوكسير","Angers":"أنجيه","Le Havre AC":"لوهافر",
+  "Saint-Étienne":"سانت إتيان","Lorient":"لوريان","Clermont Foot":"كليرمون","Troyes":"تروا","Sochaux":"سوشو","Paris FC":"باريس إف سي",
+  // هولندا / البرتغال / تركيا / بلجيكا / اليونان / اسكتلندا
+  "Ajax Amsterdam":"أياكس أمستردام","PSV Eindhoven":"آيندهوفن","Feyenoord Rotterdam":"فينورد","AZ Alkmaar":"ألكمار",
+  "FC Twente":"تفينتي","FC Utrecht":"أوترخت","Heerenveen":"هيرينفين","NEC Nijmegen":"نيميخن","Go Ahead Eagles":"جو أهيد إيجلز",
+  "Sparta Rotterdam":"سبارتا روتردام","PEC Zwolle":"زفوله","FC Groningen":"جرونينجن","Vitesse":"فيتيس","Willem II":"فيلم الثاني",
+  "Benfica":"بنفيكا","FC Porto":"بورتو","Sporting CP":"سبورتينج لشبونة","Braga":"براجا","Vitória de Guimaraes":"فيتوريا",
+  "Maritimo":"ماريتيمو","Rio Ave":"ريو أفي","Moreirense":"موريرينزي","Estrela":"إستريلا","Arouca":"أروكا","Santa Clara":"سانتا كلارا",
+  "Galatasaray":"غلطة سراي","Fenerbahce":"فنربخشة","Besiktas":"بشكتاش","Trabzonspor":"طرابزون سبور","Istanbul Basaksehir":"باشاك شهير",
+  "Alanyaspor":"ألانيا سبور","Konyaspor":"قونية سبور","Samsunspor":"سامسون سبور","Kasimpasa":"قاسم باشا","Goztepe":"جوزتبه",
+  "Antalyaspor":"أنطاليا سبور","Kayserispor":"قيصري سبور","Rizespor":"ريزا سبور","Caykur Rizespor":"ريزا سبور","Gaziantep FK":"غازي عنتاب",
+  "Club Brugge":"كلوب بروج","Anderlecht":"أندرلخت","Racing Genk":"جينك","KAA Gent":"خنت","Standard Liege":"ستاندرد لياج",
+  "Royal Charleroi SC":"شارلروا","Union St.-Gilloise":"يونيون سانت جيلواز","Cercle Brugge KSV":"سيركل بروج","Antwerp":"أنتويرب",
+  "Olympiacos":"أوليمبياكوس","Panathinaikos":"باناثينايكوس","AEK Athens":"أيك أثينا","PAOK":"باوك","Aris":"آريس",
+  "Celtic":"سيلتيك","Rangers":"رينجرز","Aberdeen":"أبردين","Hibernian":"هيبرنيان","Heart of Midlothian":"هارتس",
+  "Dundee United":"دندي يونايتد","Dundee":"دندي","Motherwell":"مذرويل","Kilmarnock":"كيلمارنوك","St Mirren":"سانت ميرين",
+  // السعودية والخليج
+  "Al Hilal":"الهلال","Al Nassr":"النصر","Al Ittihad":"الاتحاد","Al Ahli":"الأهلي","Al Shabab":"الشباب",
+  "Al Ettifaq":"الاتفاق","Al Taawoun":"التعاون","Al Fateh":"الفتح","Al Fayha":"الفيحاء","Al Khaleej":"الخليج",
+  "Al Riyadh":"الرياض","Al Qadsiah":"القادسية","Al Hazem":"الحزم","Abha":"أبها","Al Faisaly":"الفيصلي",
+  "Neom SC":"نيوم","Al Kholood":"الخلود","Al Diriyah":"الدرعية",
+  // أفريقيا
+  "Al Ahly":"الأهلي","Zamalek":"الزمالك","Pyramids FC":"بيراميدز","Esperance Sportive de Tunis":"الترجي التونسي",
+  "Raja Casablanca":"الرجاء المغربي","Wydad Casablanca":"الوداد المغربي","Al Hilal Omdurman":"الهلال السوداني",
+  "Al Merrikh":"المريخ السوداني","Mamelodi Sundowns":"صن داونز","Orlando Pirates":"أورلاندو بيراتس",
+  "Kaizer Chiefs":"كايزر تشيفز","CR Belouizdad":"شباب بلوزداد","USM Alger":"اتحاد الجزائر","Club Sportif Sfaxien":"الصفاقسي",
+  "Petro de Luanda":"بترو أتلتيكو","AS Maniema Union":"مانييما","FC Nouadhibou":"نواذيبو","Stellenbosch":"ستيلينبوش",
+  "AmaZulu":"أمازولو","Chippa United":"تشيبا يونايتد","Golden Arrows":"جولدن أروز","Polokwane City FC":"بولوكواني",
+  "TS Galaxy FC":"تي إس جالاكسي","Richards Bay FC":"ريتشاردز باي","Durban City":"ديربان سيتي","Marumo Gallants":"مارومو جالانتس",
+  "Sekhukhune United":"سيكوخوني يونايتد","SuperSport United":"سوبر سبورت","Cape Town City":"كيب تاون سيتي",
+  // دولي وأخرى
+  "Egypt":"مصر","Morocco":"المغرب","Tunisia":"تونس","Algeria":"الجزائر","Saudi Arabia":"السعودية","Senegal":"السنغال",
+  "Nigeria":"نيجيريا","Ghana":"غانا","Cameroon":"الكاميرون","Ivory Coast":"كوت ديفوار","South Africa":"جنوب أفريقيا",
+  "Argentina":"الأرجنتين","Brazil":"البرازيل","France":"فرنسا","Spain":"إسبانيا","Italy":"إيطاليا","Germany":"ألمانيا",
+  "England":"إنجلترا","Portugal":"البرتغال","Netherlands":"هولندا","Belgium":"بلجيكا","Croatia":"كرواتيا",
+  "United States":"الولايات المتحدة","Jamaica":"جامايكا","Japan":"اليابان","Korea Republic":"كوريا الجنوبية",
+  "Cruz Azul":"كروز أزول","Guadalajara":"غوادالاخارا","New England Revolution":"نيو إنجلاند","Vancouver Whitecaps":"فانكوفر",
+  "Bodo/Glimt":"بودو جليمت","Molde":"مولده","Rosenborg":"روزنبورج","RB Salzburg":"سالزبورج","SK Sturm Graz":"شتورم جراتس",
+  "Red Star Belgrade":"النجم الأحمر","Hajduk Split":"هايدوك سبليت","F.C. København":"كوبنهاجن","FC Midtjylland":"ميتيولاند",
+  "FC Nordsjælland":"نورشيلاند","SK Brann":"بران","Kairat Almaty":"كايرات ألماتي","Pafos":"بافوس","Riga FC":"ريجا",
+  "Lincoln Red Imps":"لينكولن","The New Saints":"ذا نيو سينتس","Shamrock Rovers":"شامروك روفرز","Celje":"تسيليه"
+};
+
+var state = { date: null, filter: "all", data: {}, loading: false, err: null };
+
+function pad(n){ return n<10 ? "0"+n : ""+n; }
+function dayKey(d){ // YYYY-MM-DD في توقيت القاهرة
+  var p = new Intl.DateTimeFormat("en-CA",{timeZone:TZ,year:"numeric",month:"2-digit",day:"2-digit"}).formatToParts(d);
+  var o={}; p.forEach(function(x){o[x.type]=x.value;});
+  return o.year+"-"+o.month+"-"+o.day;
+}
+function espnDate(key){ return key.replace(/-/g,""); }
+function keyToDate(key){ var a=key.split("-"); return new Date(Date.UTC(+a[0],+a[1]-1,+a[2],12)); }
+function addDays(key,n){ var d=keyToDate(key); d.setUTCDate(d.getUTCDate()+n); return dayKey(d); }
+function fmtTime(iso){
+  return new Intl.DateTimeFormat("ar-EG-u-nu-latn",{timeZone:TZ,hour:"2-digit",minute:"2-digit",hour12:false}).format(new Date(iso));
+}
+function baseLeague(n){ return (n||"").split(",")[0].trim(); }
+function lgName(n){ var b=baseLeague(n); return LG[b] || b || "بطولة"; }
+function teamName(t){
+  var n = t.team.displayName || t.team.name || "";
+  return TM[n] || n;
+}
+
+var cache = {};
+function fetchDay(key){
+  if (cache[key] && Date.now()-cache[key].t < 45000) return Promise.resolve(cache[key].v);
+  var ctl = new AbortController();
+  var to = setTimeout(function(){ ctl.abort(); }, 12000);
+  return fetch(API+espnDate(key), {signal:ctl.signal, cache:"no-store"})
+    .then(function(r){ if(!r.ok) throw new Error("HTTP "+r.status); return r.json(); })
+    .then(function(j){ clearTimeout(to); cache[key]={t:Date.now(),v:j}; return j; })
+    .catch(function(e){ clearTimeout(to); throw e; });
+}
+
+function normalize(json, key){
+  var out=[];
+  (json.events||[]).forEach(function(e){
+    var c=(e.competitions&&e.competitions[0])||{};
+    if(!c.competitors || c.competitors.length<2) return;
+    var when = e.date || c.date;
+    if (!when) return;
+    var d = new Date(when);
+    if (dayKey(d) !== key) return; // في يوم تاني بتوقيت القاهرة
+    var st = c.status || e.status || {};
+    var ty = st.type || {};
+    var home=null, away=null;
+    c.competitors.forEach(function(t){ if(t.homeAway==="home") home=t; else if(t.homeAway==="away") away=t; });
+    if(!home||!away){ home=c.competitors[0]; away=c.competitors[1]; }
+    out.push({
+      id: e.id,
+      league: c.altGameNote || (e.season && e.season.slug) || "",
+      leagueBase: baseLeague(c.altGameNote || (e.season&&e.season.slug) || ""),
+      date: d,
+      state: ty.state || "pre",
+      detail: ty.detail || ty.shortDetail || "",
+      desc: ty.description || "",
+      clock: st.displayClock || "",
+      home: home, away: away
+    });
+  });
+  return out;
+}
+
+function isWomen(l){
+  return /women|vrouwen|femenil|frauen|damallsvenskan|toppserien|\bwsl\b|nwsl|premi[eè]re ligue|liga f\b/i.test(l);
+}
+
+function load(){
+  if (state.loading) return;
+  state.loading = true; setLoading();
+  var key = state.date;
+  var keys = [addDays(key,-1), key, addDays(key,1)];
+  Promise.all(keys.map(function(k){ return fetchDay(k).catch(function(){ return null; }); }))
+    .then(function(res){
+      var events=[]; var ok=false;
+      res.forEach(function(j,i){ if(j){ ok=true; events=events.concat(normalize(j,key)); } });
+      state.loading=false;
+      if(!ok){ state.err="مش قادر أوصل لبيانات الماتشات. اتأكد من النت وجرب تحديث."; render(); return; }
+      state.err=null;
+      state.data = group(events.filter(function(e){ return !isWomen(e.league); }));
+      state.updated = new Date();
+      render();
+      schedule();
+    })
+    .catch(function(){ state.loading=false; state.err="حصلت مشكلة في تحميل البيانات."; render(); });
+}
+
+function group(evs){
+  var map={};
+  evs.forEach(function(e){
+    var k=e.leagueBase||"أخرى";
+    (map[k]=map[k]||[]).push(e);
+  });
+  var arr=Object.keys(map).map(function(k){ return {league:k, matches:map[k]}; });
+  arr.forEach(function(g){ g.matches.sort(function(a,b){ return a.date-b.date; }); });
+  var prio = {"UEFA Champions League":1,"CAF Champions League":2,"CAF Confederation Cup":3,"English Premier League":4,"LALIGA":5,"Serie A":6,"Bundesliga":7,"Ligue 1":8,"Saudi Pro League":9};
+  arr.sort(function(a,b){
+    var pa=prio[a.league]||50, pb=prio[b.league]||50;
+    if(pa!==pb) return pa-pb;
+    return a.matches[0].date - b.matches[0].date;
+  });
+  return arr;
+}
+
+function statusOf(m){
+  if(m.state==="in"){
+    var d=(m.detail||"").toUpperCase();
+    var label = m.clock || m.detail || "مباشر";
+    if(d.indexOf("HALFTIME")>-1 || d==="HT") label="بين الشوطين";
+    else if(d.indexOf("HALF")>-1 && d.indexOf("1ST")>-1) label="الشوط الأول";
+    return {cls:"live", time:label, note: m.desc && m.desc!=="In Progress" ? m.desc : ""};
+  }
+  if(m.state==="post"){
+    var dd=(m.detail||"").toUpperCase();
+    var note="";
+    if(dd.indexOf("PEN")>-1) note="ركلات ترجيح";
+    else if(dd.indexOf("AET")>-1 || dd.indexOf("ET")>-1) note="بعد الوقت الإضافي";
+    else if(dd.indexOf("SUSP")>-1) note="متوقفة";
+    return {cls:"post", time:"انتهت", note:note};
+  }
+  return {cls:"pre", time:fmtTime(m.date.toISOString()), note:""};
+}
+
+function scoreOf(m){
+  if(m.state==="pre") return {h:"-", a:"-"};
+  return {h:(m.home.score!=null? m.home.score:"-"), a:(m.away.score!=null? m.away.score:"-")};
+}
+
+function matchHTML(m){
+  var s=statusOf(m), sc=scoreOf(m);
+  var hWin = m.state!=="pre" && m.home.winner===true;
+  var aWin = m.state!=="pre" && m.away.winner===true;
+  var hl = m.home.team.logo ? '<img src="'+m.home.team.logo+'" alt="" loading="lazy" onerror="this.style.visibility=\'hidden\'">' : "";
+  var al = m.away.team.logo ? '<img src="'+m.away.team.logo+'" alt="" loading="lazy" onerror="this.style.visibility=\'hidden\'">' : "";
+  return '<div class="m">'
+    + '<div class="st"><div class="t '+s.cls+'">'+esc(s.time)+'</div>'
+    + (s.note?'<div class="'+(s.cls==="post"?"ft":"mnt")+'">'+esc(s.note)+'</div>':"")
+    + '</div>'
+    + '<div class="teams">'
+      + '<div class="tm'+(hWin?" win":"")+'">'+hl+'<span class="nm">'+esc(teamName(m.home))+'</span></div>'
+      + '<div class="tm'+(aWin?" win":"")+'">'+al+'<span class="nm">'+esc(teamName(m.away))+'</span></div>'
+    + '</div>'
+    + '<div class="sc">'
+      + '<div class="'+(hWin?"win":(m.state==="in"?"live":""))+'">'+esc(sc.h)+'</div>'
+      + '<div class="'+(aWin?"win":(m.state==="in"?"live":""))+'">'+esc(sc.a)+'</div>'
+    + '</div>'
+  + '</div>';
+}
+
+function esc(s){ return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c];}); }
+
+function filtered(){
+  var groups = state.data || [];
+  var f = state.filter;
+  return groups.map(function(g){
+    var ms = g.matches.filter(function(m){ return f==="all" || m.state===f; });
+    return {league:g.league, matches:ms};
+  }).filter(function(g){ return g.matches.length; });
+}
+
+function renderDates(){
+  var el=document.getElementById("dates");
+  var today = dayKey(new Date());
+  var names=["الأحد","الاتنين","التلات","الأربع","الخميس","الجمعة","السبت"];
+  var months=["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"];
+  var html="";
+  for(var i=-3;i<=3;i++){
+    var k=addDays(state.date,i);
+    var d=keyToDate(k);
+    var label = i===0 ? "النهارده" : (i===-1?"امبارح":(i===1?"بكرة":names[d.getUTCDay()]));
+    var cls = "day"+(k===state.date?" on":"")+(k===today?" today":"");
+    html += '<button class="'+cls+'" data-d="'+k+'"><b>'+d.getUTCDate()+'</b><span>'+label+'</span></button>';
+  }
+  el.innerHTML=html;
+}
+
+function setLoading(){
+  if(state.data && Object.keys(state.data).length) return;
+  document.getElementById("main").innerHTML='<div class="skel"></div><div class="skel"></div><div class="skel"></div><div class="skel"></div>';
+}
+
+function render(){
+  renderDates();
+  var main=document.getElementById("main");
+  var groups=filtered();
+  var liveCount=0;
+  (state.data||[]).forEach(function(g){ g.matches.forEach(function(m){ if(m.state==="in") liveCount++; }); });
+  document.getElementById("clive").textContent = liveCount? " ("+liveCount+")" : "";
+  var html="";
+  if(state.err) html+='<div class="err">'+esc(state.err)+'</div>';
+  if(liveCount && state.filter!=="live"){
+    html+='<div class="livebar"><span class="pulse"></span><span>دلوقتي في '+liveCount+' ماتش شغال</span></div>';
+  }
+  if(!groups.length){
+    if(!state.err){
+      html+='<div class="empty"><div class="big">⚽</div><p>مفيش ماتشات '+(state.filter==="live"?"شغالة دلوقتي":(state.filter==="pre"?"جاية":"في اليوم ده"))+'</p><p style="font-size:12px;color:#61748e">جرب يوم تاني من فوق</p></div>';
+    }
+  } else {
+    groups.forEach(function(g){
+      html+='<section class="league"><div class="lhead"><span class="dot"></span><h2>'+esc(lgName(g.league))+'</h2><span class="n">'+g.matches.length+' ماتش</span></div><div class="card">';
+      g.matches.forEach(function(m){ html+=matchHTML(m); });
+      html+='</div></section>';
+    });
+  }
+  main.innerHTML=html;
+  document.getElementById("updated").textContent = state.updated ? "آخر تحديث: "+new Intl.DateTimeFormat("ar-EG-u-nu-latn",{timeZone:TZ,hour:"2-digit",minute:"2-digit",hour12:true}).format(state.updated) : "—";
+  document.querySelectorAll(".day").forEach(function(b){
+    b.onclick=function(){ state.date=b.getAttribute("data-d"); state.data={}; load(); };
+  });
+}
+
+var timer=null;
+function schedule(){
+  if(timer) clearTimeout(timer);
+  var hasLive=false;
+  (state.data||[]).forEach(function(g){ g.matches.forEach(function(m){ if(m.state==="in") hasLive=true; }); });
+  var ms = hasLive ? 60000 : 180000;
+  timer=setTimeout(function(){ load(); }, ms);
+}
+
+document.getElementById("refresh").onclick=function(){
+  var b=this; b.classList.add("spin"); cache={};
+  load(); setTimeout(function(){ b.classList.remove("spin"); }, 900);
+};
+document.querySelectorAll(".f").forEach(function(b){
+  b.onclick=function(){
+    document.querySelectorAll(".f").forEach(function(x){ x.classList.remove("on"); });
+    b.classList.add("on"); state.filter=b.getAttribute("data-f"); render();
+  };
+});
+document.addEventListener("visibilitychange", function(){
+  if(document.visibilityState==="visible" && state.updated && Date.now()-state.updated > 45000){ cache={}; load(); }
+});
+
+state.date = dayKey(new Date());
+renderDates();
+load();
+
+if("serviceWorker" in navigator){
+  window.addEventListener("load", function(){ navigator.serviceWorker.register("sw.js").catch(function(){}); });
+}
+})();
+</script>
+</body>
+</html>
