@@ -1116,7 +1116,8 @@ function autoTick(){
   if(state.view==="match"){refreshMatch();}else{load(true);}
 }
 setInterval(autoTick,30000);
-document.getElementById("refresh").onclick=function(){
+var _rf=document.getElementById("refresh");
+if(_rf)_rf.onclick=function(){
   var b=this;b.classList.add("spin");cache={};
   if(state.view==="match"){var id=(location.hash||"").slice(4);if(id)renderMatch(id);}
   else load();
