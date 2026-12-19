@@ -957,7 +957,10 @@ function drawMatch(d){
   var lg=(h.league&&h.league.name)||"";
   var lslug=(h.league&&h.league.slug)||"";
   state.matchLeague=LCODE[slugKey(lslug)]||LCODE[slugKey(state.matchSlug||"")]||"";
-  state.clockBase=live?{sec:(typeof st.clock==="number"?st.clock:0),at:Date.now()}:null;
+  var isHT=/halftime|^ht$/i.test(ty.detail||"");
+  var dclk=String(st.displayClock||"");
+  var baseSec=(typeof st.clock==="number"&&st.clock>0)?st.clock:((parseInt(dclk.replace(/[^0-9].*$/,""),10)||0)*60);
+  state.clockBase=(live&&!isHT)?{sec:baseSec,at:Date.now()}:null;
   var arc=live?('<circle cx="48" cy="48" r="42" fill="none" stroke="var(--accent)" stroke-width="4" stroke-linecap="round" stroke-dasharray="264" stroke-dashoffset="'+Math.max(0,264-264*Math.min(1,(state.clockBase.sec/60)/90)).toFixed(0)+'"/>'):"";
   var html='<div class="mbar"><span class="lchip">'+esc(lgName(lg))+'</span><span class="spacer"></span>'
     +'<button class="ib" id="shareBtn" aria-label="مشاركة"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7"/><path d="M12 16V3"/><path d="M8 7l4-4 4 4"/></svg></button>'
@@ -966,7 +969,7 @@ function drawMatch(d){
       +'<div class="side">'+crest(home)+'<span class="nm">'+esc(teamName(home))+'</span></div>'
       +'<div class="num">'+esc(arNum(hs))+'</div>'
       +'<div class="mclock"><svg width="96" height="96" viewBox="0 0 96 96"><circle cx="48" cy="48" r="42" fill="none" stroke="#1F2A44" stroke-width="4"/>'+arc+'</svg>'
-        +'<span class="tm" id="mclockTm">'+(live?fmtClock(state.clockBase.sec):(ty.state==="post"?"انتهت":fmtClock(0)))+'</span></div>'
+        +'<span class="tm" id="mclockTm">'+(isHT?"HT":(live&&state.clockBase?fmtClock(state.clockBase.sec):(ty.state==="post"?"انتهت":fmtTime(c.date||Date.now()))))+'</span></div>'
       +'<div class="num">'+esc(arNum(as))+'</div>'
       +'<div class="side">'+crest(away)+'<span class="nm">'+esc(teamName(away))+'</span></div>'
     +'</div>'
