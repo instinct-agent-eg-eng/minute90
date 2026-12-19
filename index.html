@@ -816,7 +816,6 @@ function anyLive(){
 }
 function schedule(){
   if(timer){clearTimeout(timer);timer=null;}
-  if(document.visibilityState!=="visible")return;
   var ms=anyLive()?30000:300000;
   timer=setTimeout(function(){
     timer=null;
