@@ -504,7 +504,6 @@ function load(silent){
     state.data=group(events.filter(function(e){return !isWomen(e.league);}));
     state.sig=sig();
     state.updated=new Date();
-    if(key===dayKey(new Date())) checkGoals(events);
     if(state.view==="list"&&(!silent||state.sig!==before)){
       var y=window.scrollY||0;
       renderList();
@@ -566,17 +565,22 @@ function renderList(){
   main.innerHTML=html;
   document.getElementById("updated").textContent=state.updated?"آخر تحديث: "+new Intl.DateTimeFormat("ar-EG-u-nu-latn",{timeZone:TZ,hour:"2-digit",minute:"2-digit",hour12:true}).format(state.updated):"—";
   document.querySelectorAll(".day").forEach(function(b){b.onclick=function(){state.date=b.getAttribute("data-d");state.data={};state.filter="all";document.querySelectorAll(".f").forEach(function(x){x.classList.toggle("on",x.getAttribute("data-f")==="all");});load();};});
+  var goalsScored=0;
   document.querySelectorAll(".m").forEach(function(el){
     el.onclick=function(){location.hash="#/m/"+el.getAttribute("data-id");};
     var id=el.getAttribute("data-id");
     var sc=[].map.call(el.querySelectorAll(".sc div"),function(d){return d.textContent;}).join("-");
     if(!state.lastSc)state.lastSc={};
-    if(state.lastSc[id]&&state.lastSc[id]!==sc&&sc.indexOf("-")<0){
+    var pv=state.lastSc[id];
+    if(pv&&pv!==sc&&sc.indexOf("-")<0&&pv.indexOf("-")<0){
+      var pa=pv.split("-").map(Number),pb=sc.split("-").map(Number);
+      if(pb[0]>pa[0]||pb[1]>pa[1])goalsScored++;
       el.classList.add("flash");
       setTimeout(function(){el.classList.remove("flash");},750);
     }
     state.lastSc[id]=sc;
   });
+  if(goalsScored>0&&SET.sound)playGoal();
 }
 
 /* ===== صفحة الماتش ===== */
@@ -811,6 +815,7 @@ window.addEventListener("hashchange",route);
 state.date=dayKey(new Date());
 route();
 
+window.__m90={s:state,play:playGoal};
 })();
 </script>
 </body>
