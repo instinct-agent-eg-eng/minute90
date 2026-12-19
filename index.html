@@ -459,7 +459,7 @@ var TM = {
   "Lincoln Red Imps":"لينكولن","The New Saints":"ذا نيو سينتس","Shamrock Rovers":"شامروك روفرز","Celje":"تسيليه"
 };
 
-var DEF={accent:"#22c55e",bg:"#0b1220",font:"cairo",sound:true};
+var DEF={accent:"#00D9A3",bg:"#0B1220",font:"cairo",sound:true,sGoal:true,sCancel:true,sVar:true};
 var FONTS={
   cairo:{n:"القاهرة",css:'"Cairo",system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif',href:"https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap"},
   tajawal:{n:"تجوال",css:'"Tajawal","Cairo",system-ui,Tahoma,Arial,sans-serif',href:"https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap"},
@@ -579,62 +579,60 @@ function statusOf(m){
 }
 function scoreOf(m){if(m.state==="pre")return{h:"-",a:"-"};return{h:(m.home.score!=null?m.home.score:"-"),a:(m.away.score!=null?m.away.score:"-")};}
 
-/* ===== الصوت ===== */
+/* ===== الأصوات (Web Audio) ===== */
 var AC=null;
 function audio(){
   if(!AC){try{AC=new (window.AudioContext||window.webkitAudioContext)();}catch(e){AC=null;}}
   if(AC&&AC.state==="suspended"){try{AC.resume();}catch(e){}}
   return AC;
 }
-function playGoal(){
-  var c=audio(); if(!c) return false;
-  var t=c.currentTime+0.02;
-  [0,0.3,0.6].forEach(function(d,i){
-    var o=c.createOscillator(),g=c.createGain();
-    o.type="sawtooth";
-    o.frequency.setValueAtTime(200+i*30,t+d);
-    o.frequency.exponentialRampToValueAtTime(420+i*40,t+d+0.16);
-    g.gain.setValueAtTime(0.0001,t+d);
-    g.gain.exponentialRampToValueAtTime(0.3,t+d+0.03);
-    g.gain.exponentialRampToValueAtTime(0.0001,t+d+0.28);
-    o.connect(g);g.connect(c.destination);o.start(t+d);o.stop(t+d+0.32);
-  });
+function tone(c,t,freq,dur,type,vol){
+  var o=c.createOscillator(),g=c.createGain();
+  o.type=type||"sine";o.frequency.setValueAtTime(freq,t);
+  g.gain.setValueAtTime(0.0001,t);
+  g.gain.exponentialRampToValueAtTime(vol||0.25,t+0.02);
+  g.gain.exponentialRampToValueAtTime(0.0001,t+dur);
+  o.connect(g);g.connect(c.destination);o.start(t);o.stop(t+dur+0.03);
+}
+function noiseBurst(c,t,dur,vol){
   try{
-    var len=Math.floor(c.sampleRate*1.7),buf=c.createBuffer(1,len,c.sampleRate),dat=buf.getChannelData(0);
-    for(var i=0;i<len;i++){dat[i]=(Math.random()*2-1)*Math.pow(1-i/len,2.2);}
+    var len=Math.max(1,Math.floor(c.sampleRate*dur)),buf=c.createBuffer(1,len,c.sampleRate),d=buf.getChannelData(0);
+    for(var i=0;i<len;i++){d[i]=(Math.random()*2-1)*Math.pow(1-i/len,2.2);}
     var src=c.createBufferSource();src.buffer=buf;
-    var bp=c.createBiquadFilter();bp.type="bandpass";bp.frequency.value=950;bp.Q.value=0.7;
-    var ng=c.createGain();ng.gain.value=0.16;
-    src.connect(bp);bp.connect(ng);ng.connect(c.destination);src.start(t+0.05);
+    var bp=c.createBiquadFilter();bp.type="bandpass";bp.frequency.value=1100;bp.Q.value=0.7;
+    var g=c.createGain();g.gain.value=vol||0.16;
+    src.connect(bp);bp.connect(g);g.connect(c.destination);src.start(t);
   }catch(e){}
+}
+function playGoalSound(){
+  var c=audio(); if(!c)return false;
+  var t=c.currentTime+0.02;
+  [523.25,659.25,783.99,1046.5].forEach(function(f,i){ tone(c,t+i*0.13,f,0.24,"triangle",0.3); });
+  noiseBurst(c,t,1.6,0.18);
+  return true;
+}
+function playCancelSound(){
+  var c=audio(); if(!c)return false;
+  var t=c.currentTime+0.02;
+  [493.88,392.00].forEach(function(f,i){ tone(c,t+i*0.18,f,0.3,"sawtooth",0.22); });
   try{
-    if(window.speechSynthesis){
-      var u=new SpeechSynthesisUtterance("جوووول");
-      u.lang="ar-EG";u.rate=0.9;u.pitch=1.15;u.volume=1;
-      speechSynthesis.cancel();speechSynthesis.speak(u);
-    }
+    var o=c.createOscillator(),g=c.createGain();
+    o.type="sine";o.frequency.setValueAtTime(2200,t+0.44);
+    o.frequency.linearRampToValueAtTime(2600,t+0.52);
+    o.frequency.linearRampToValueAtTime(2100,t+0.64);
+    g.gain.setValueAtTime(0.0001,t+0.44);
+    g.gain.exponentialRampToValueAtTime(0.16,t+0.47);
+    g.gain.exponentialRampToValueAtTime(0.0001,t+0.68);
+    o.connect(g);g.connect(c.destination);o.start(t+0.44);o.stop(t+0.7);
   }catch(e){}
   return true;
 }
-var goalsPrimed=false;
-function scoreMap(){try{return JSON.parse(localStorage.getItem("m90_sc")||"{}");}catch(e){return {};}}
-function saveScoreMap(m){try{localStorage.setItem("m90_sc",JSON.stringify(m));}catch(e){}}
-function checkGoals(evs){
-  var prev=scoreMap(),now={},scored=false;
-  evs.forEach(function(e){
-    var h=parseInt(e.home.score,10),a=parseInt(e.away.score,10);
-    if(isNaN(h)||isNaN(a))return;
-    now[e.id]=h+"-"+a;
-    if(goalsPrimed&&prev[e.id]&&prev[e.id]!==now[e.id]){
-      var p=prev[e.id].split("-").map(Number);
-      if(h>p[0]||a>p[1])scored=true;
-    }
-  });
-  saveScoreMap(Object.assign(prev,now));
-  goalsPrimed=true;
-  if(scored&&SET.sound)playGoal();
+function playVarSound(){
+  var c=audio(); if(!c)return false;
+  var t=c.currentTime+0.02;
+  [880,880].forEach(function(f,i){ tone(c,t+i*0.22,f,0.12,"square",0.15); });
+  return true;
 }
-
 /* ===== القائمة ===== */
 function sig(){
   return JSON.stringify((state.data||[]).map(function(g){
@@ -785,12 +783,14 @@ function renderList(){
     if(pv&&pv!==sc&&sc.indexOf("-")<0&&pv.indexOf("-")<0){
       var pa=pv.split("|").map(Number),pb=sc.split("|").map(Number);
       if(pb[0]>pa[0]||pb[1]>pa[1])goalsScored++;
+      else if(m.state==="in"&&(pb[0]<pa[0]||pb[1]<pa[1]))cancelled++;
       el.classList.add("flash");
       setTimeout(function(){el.classList.remove("flash");},750);
     }
     state.lastSc[id]=sc;
   });
-  if(goalsScored>0&&SET.sound)playGoal();
+  if(goalsScored>0&&SET.sound&&SET.sGoal)playGoalSound();
+  if(cancelled>0&&SET.sound&&SET.sCancel)playCancelSound();
 }
 
 /* ===== صفحة الماتش ===== */
@@ -829,12 +829,14 @@ function refreshMatch(){
         if(goalsPrimed&&prev&&prev!==cur){
           var p=prev.split("-").map(Number);
           var nh=parseInt(h.score,10),na=parseInt(a.score,10);
-          if(nh>p[0]||na>p[1]){if(SET.sound)playGoal();}
+          if((nh>p[0]||na>p[1])&&SET.sound&&SET.sGoal)playGoalSound();
+          else if((nh<p[0]||na<p[1])&&SET.sound&&SET.sCancel)playCancelSound();
         }
         var m=scoreMap();m[id]=cur;saveScoreMap(m);
         var st=(c.status||{}),ty=st.type||{};
         state.matchLive=(ty.state==="in");
       }
+      checkVar(d,id);
       var y=window.scrollY||0;
       var prevScr=(document.querySelector(".dnum")||{}).textContent||"";
       drawMatch(d);
@@ -844,6 +846,22 @@ function refreshMatch(){
       schedule();
     })
     .catch(function(){schedule();});
+}
+var varSeen={};
+function checkVar(d,id){
+  try{
+    if(!SET.sound||!SET.sVar)return;
+    if(!varSeen[id])varSeen[id]={};
+    var hit=false;
+    (d.commentary||[]).forEach(function(c){
+      var tx=(c.text||"");
+      if(/\bVAR\b|video review|reviewed by var/i.test(tx)){
+        var key=c.id||tx.slice(0,60);
+        if(!varSeen[id][key]){varSeen[id][key]=1;hit=true;}
+      }
+    });
+    if(hit&&goalsPrimed)playVarSound();
+  }catch(e){}
 }
 function renderMatch(id){
   state.view="match";
@@ -957,8 +975,11 @@ function renderSettings(){
       +'<div class="row" style="margin-top:12px"><span>لون مخصص</span><span class="spacer"></span><input type="color" id="cAcc" value="'+SET.accent+'"><input type="color" id="cBg" value="'+(SET.bg||DEF.bg)+'"></div>'
       +'<div class="hint">الشمال: لون التمييز · اليمين: لون الخلفية</div></div>'
     +'<div class="sec"><h3>الخط</h3><div class="frow">'+fonts+'</div></div>'
-    +'<div class="sec"><h3>الصوت</h3><div class="row"><span>صوت الجول</span><span class="spacer"></span><div class="toggle'+(SET.sound?" on":"")+'" id="tSound"><i></i></div></div>'
-      +'<div class="row" style="margin-top:12px"><span class="hint" style="margin:0">بيشتغل والتطبيق مفتوح لما أي نتيجة تتغير.</span><span class="spacer"></span><button class="btn acc" id="bTest">جرّب الصوت</button></div></div>'
+    +'<div class="sec"><h3>الأصوات</h3>'
+      +'<div class="row"><span>صوت الهدف</span><span class="spacer"></span><button class="btn" data-test="goal">تجربة</button><div class="toggle'+(SET.sGoal?" on":"")+'" data-tg="sGoal"><i></i></div></div>'
+      +'<div class="row" style="margin-top:10px"><span>هدف ملغي (بعد مراجعة)</span><span class="spacer"></span><button class="btn" data-test="cancel">تجربة</button><div class="toggle'+(SET.sCancel?" on":"")+'" data-tg="sCancel"><i></i></div></div>'
+      +'<div class="row" style="margin-top:10px"><span>مراجعة VAR</span><span class="spacer"></span><button class="btn" data-test="var">تجربة</button><div class="toggle'+(SET.sVar?" on":"")+'" data-tg="sVar"><i></i></div></div>'
+      +'<div class="hint">الأصوات بتشتغل والتطبيق مفتوح لما النتيجة تتغير أو تظهر مراجعة. أول فتح للتطبيق مفيش أي صوت.</div></div>'
     +'<div class="sec"><h3>حفظ</h3><button class="btn acc" id="bSave" style="width:100%">حفظ الإعدادات</button><div class="hint">الإعدادات بتتحفظ على الجهاز وبتفضل بعد ما تقفل وتفتح.</div></div>'
   +'</div>';
   main.querySelectorAll(".sw").forEach(function(el){
@@ -972,8 +993,21 @@ function renderSettings(){
   });
   document.getElementById("cAcc").oninput=function(){SET.accent=this.value;applyS();};
   document.getElementById("cBg").oninput=function(){SET.bg=this.value;applyS();};
-  document.getElementById("tSound").onclick=function(){SET.sound=!SET.sound;this.classList.toggle("on",SET.sound);};
-  document.getElementById("bTest").onclick=function(){audio();playGoal();};
+  main.querySelectorAll("[data-tg]").forEach(function(el){
+    el.onclick=function(){
+      var k=el.getAttribute("data-tg");
+      SET[k]=!SET[k];
+      el.classList.toggle("on",SET[k]);
+      if(k==="sGoal")SET.sound=SET.sGoal||SET.sCancel||SET.sVar;
+    };
+  });
+  main.querySelectorAll("[data-test]").forEach(function(el){
+    el.onclick=function(){
+      audio();
+      var k=el.getAttribute("data-test");
+      if(k==="goal")playGoalSound(); else if(k==="cancel")playCancelSound(); else playVarSound();
+    };
+  });
   document.getElementById("bSave").onclick=function(){saveS();var b=this;b.textContent="اتحفظ ✓";setTimeout(function(){b.textContent="حفظ الإعدادات";},1500);};
 }
 
