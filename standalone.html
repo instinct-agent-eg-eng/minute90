@@ -443,7 +443,8 @@ function lgName(n){var b=baseLeague(n);if(LG[b])return LG[b];var m=b.replace(/^(
 function crest(t,cls){
   var n=teamName(t)||"";
   var ini=n.replace(/[^\p{L}\s]/gu,"").trim().split(/\s+/).slice(0,2).map(function(w){return w[0]||"";}).join("");
-  var img=(t.team&&t.team.logo)?'<img src="'+t.team.logo+'" alt="" loading="lazy" onerror="this.style.display=\'none\'">':"";
+  var logo=(t.team&&t.team.logo)||((t.team&&t.team.id)?("https://a.espncdn.com/i/teamlogos/soccer/500/"+t.team.id+".png"):"");
+  var img=logo?'<img src="'+logo+'" alt="" loading="lazy" onerror="this.style.display=\'none\'">':"";
   return '<span class="crest '+(cls||"")+'">'+img+'<i>'+esc(ini||"؟")+'</i></span>';
 }
 function teamName(t){var n=(t&&(t.team?t.team.displayName:t.displayName))||"";return TM[n]||n;}
