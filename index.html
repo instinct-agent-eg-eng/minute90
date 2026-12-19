@@ -398,7 +398,30 @@ var TM = {
   "England":"إنجلترا","Portugal":"البرتغال","Netherlands":"هولندا","Belgium":"بلجيكا","Croatia":"كرواتيا",
   "United States":"الولايات المتحدة","Jamaica":"جامايكا","Japan":"اليابان","Korea Republic":"كوريا الجنوبية",
   "Cruz Azul":"كروز أزول","Guadalajara":"غوادالاخارا","New England Revolution":"نيو إنجلاند","Vancouver Whitecaps":"فانكوفر",
-  "Bodo/Glimt":"بودو جليمت","Molde":"مولده","Rosenborg":"روزنبورج","RB Salzburg":"سالزبورج","SK Sturm Graz":"شتورم جراتس",
+  "Bodo/Glimt":"بودو جليمت",
+  "Le Mans":"لومان","Lannion":"لانيون","Zulte-Waregem":"زولتي فارجيم","Le Havre":"لوهافر","Guingamp":"جانجان",
+  "Caen":"كاين","Nimes":"نيم","Orléans":"أورليان","Rodez":"روديز","Amiens":"أميان","Ajaccio":"أجاكسيو",
+  "Bastia":"باستيا","Grenoble":"جرينوبل","Pau":"بو","Dunkerque":"دونكيرك","Laval":"لافال","Red Star FC 93":"ريد ستار",
+  "Paris FC":"باريس إف سي","Clermont":"كليرمون","Martigues":"مارتيج","Troyes":"تروا","Boulogne":"بولوني",
+  "Cercle Brugge KSV":"سيركل بروج","OH Leuven":"أو إتش لوفين","KV Mechelen":"مكلين","KV Kortrijk":"كورتريك",
+  "Sint-Truidense":"سينت ترويدن","Westerlo":"فيسترلو","Charleroi":"شارلروا","Beerschot":"بيرشوت","Dender":"ديندر",
+  "Heracles Almelo":"هيراكليس","NAC Breda":"ناك بريدا","RKC Waalwijk":"فالفايك","FC Volendam":"فولندام",
+  "FC Emmen":"إيمن","FC Dordrecht":"دوردريخت","Roda JC Kerkrade":"رودا","MVV Maastricht":"ماستريخت",
+  "Vitoria Guimaraes":"فيتوريا","Casa Pia":"كازا بيا","Estoril":"إستوريل","Farense":"فارينسي","AVS":"أفي إس",
+  "Arouca":"أروكا","Gil Vicente":"جيل فيسنتي","Nacional":"ناسيونال","Boavista":"بوافيستا",
+  "Kayserispor":"قيصري سبور","Antalyaspor":"أنطاليا سبور","Bodrum FK":"بودروم","Eyupspor":"أيوب سبور",
+  "Amed SFK":"آمد سبور","Kasimpasa":"قاسم باشا","Hatayspor":"هاتاي سبور","Sivasspor":"سيواس سبور",
+  "Adana Demirspor":"أضنة ديميرسبور","Rizespor":"ريزا سبور","Göztepe":"جوزتبه",
+  "Spezia":"سبيزيا","Cittadella":"تشيتاديليا","Reggiana":"ريدجيانا","Juve Stabia":"يوفي ستابيا",
+  "Pescara":"بيسكارا","Frosinone":"فروزينوني","Mantova":"مانتوفا","Südtirol":"سودتيرول","Entella":"إنتيلا",
+  "Elversberg":"إلفرسبرج","Paderborn":"بادربورن","Karlsruhe":"كارلسروه","Nürnberg":"نورمبرج","Magdeburg":"ماجديبورج",
+  "Braunschweig":"براونشفايغ","Darmstadt":"دارمشتات","Fürth":"فورت","Osnabrück":"أوسنابروك","Cottbus":"كوتبوس",
+  "Albacete":"ألباسيتي","Mirandés":"ميرانديس","Huesca":"هويسكا","Eldense":"إلدينسي","Córdoba":"قرطبة",
+  "Zaragoza":"سرقسطة","Oviedo":"أوفييدو","Santander":"سانتاندير","Eibar":"إيبار","Cartagena":"كارتاخينا",
+  "Sheffield Wed":"شيفيلد وينزداي","Preston":"بريستون","QPR":"كوينز بارك رينجرز","Hull":"هال سيتي",
+  "Stoke":"ستوك سيتي","Swansea":"سوانزي","Cardiff":"كارديف","Plymouth":"بليموث","Oxford":"أوكسفورد",
+  "Derby":"ديربي","Portsmouth":"بورتسموث","Barnsley":"بارنسلي","Wigan":"ويجان","Reading":"ريدينج"
+,"Molde":"مولده","Rosenborg":"روزنبورج","RB Salzburg":"سالزبورج","SK Sturm Graz":"شتورم جراتس",
   "Red Star Belgrade":"النجم الأحمر","Hajduk Split":"هايدوك سبليت","F.C. København":"كوبنهاجن","FC Midtjylland":"ميتيولاند",
   "FC Nordsjælland":"نورشيلاند","SK Brann":"بران","Kairat Almaty":"كايرات ألماتي","Pafos":"بافوس","Riga FC":"ريجا",
   "Lincoln Red Imps":"لينكولن","The New Saints":"ذا نيو سينتس","Shamrock Rovers":"شامروك روفرز","Celje":"تسيليه"
@@ -440,7 +463,9 @@ function dayKey(d){var p=new Intl.DateTimeFormat("en-CA",{timeZone:TZ,year:"nume
 function espnDate(k){return k.replace(/-/g,"");}
 function keyToDate(k){var a=k.split("-");return new Date(Date.UTC(+a[0],+a[1]-1,+a[2],12));}
 function addDays(k,n){var d=keyToDate(k);d.setUTCDate(d.getUTCDate()+n);return dayKey(d);}
-function fmtTime(iso){return new Intl.DateTimeFormat("ar-EG-u-nu-latn",{timeZone:TZ,hour:"2-digit",minute:"2-digit",hour12:false}).format(new Date(iso));}
+function fmtTime(iso){return new Intl.DateTimeFormat("ar-EG",{timeZone:TZ,hour:"2-digit",minute:"2-digit",hour12:false}).format(new Date(iso));}
+var ARD="٠١٢٣٤٥٦٧٨٩";
+function arNum(x){return String(x==null?"":x).replace(/[0-9]/g,function(d){return ARD[+d];});}
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c];});}
 function baseLeague(n){return (n||"").split(",")[0].trim();}
 var SLUG={"english-premier-league":"الدوري الإنجليزي الممتاز","spanish-laliga":"الدوري الإسباني","italian-serie-a":"الدوري الإيطالي","german-bundesliga":"الدوري الألماني","french-ligue-1":"الدوري الفرنسي","uefa-champions-league":"دوري أبطال أوروبا","uefa-europa-league":"الدوري الأوروبي","uefa-conference-league":"دوري المؤتمر الأوروبي","saudi-pro-league":"الدوري السعودي للمحترفين","egyptian-premier-league":"الدوري المصري","english-league-championship":"دوري البطولة الإنجليزي","caf-champions-league":"دوري أبطال أفريقيا","caf-confederation-cup":"كأس الكونفدرالية الأفريقية","english-fa-cup":"كأس الاتحاد الإنجليزي","spanish-copa-del-rey":"كأس ملك إسبانيا","italian-coppa-italia":"كأس إيطاليا","german-dfb-pokal":"كأس ألمانيا","french-coupe-de-france":"كأس فرنسا","dutch-eredivisie":"الدوري الهولندي","portuguese-primeira-liga":"الدوري البرتغالي","turkish-super-lig":"الدوري التركي","belgian-pro-league":"الدوري البلجيكي","greek-super-league":"الدوري اليوناني","scottish-premiership":"الدوري الاسكتلندي الممتاز","fifa-world-cup":"كأس العالم","africa-cup-of-nations":"كأس الأمم الأفريقية","uefa-nations-league":"دوري الأمم الأوروبية","club-friendly":"مباريات ودية"};
@@ -449,13 +474,14 @@ function lgName(n){var b=baseLeague(n);if(LG[b])return LG[b];var m=b.replace(/^(
 function crest(t,cls){
   var n=teamName(t)||"";
   var ini=n.replace(/[^\p{L}\s]/gu,"").trim().split(/\s+/).slice(0,2).map(function(w){return w[0]||"";}).join("");
-  var logo=(t.team&&t.team.logo)||((t.team&&t.team.id)?("https://a.espncdn.com/i/teamlogos/soccer/500/"+t.team.id+".png"):"");
+  var logo=(t.team&&t.team.logo)||(t.team&&t.team.id&&LOGOS[t.team.id])||((t.team&&t.team.id)?("https://a.espncdn.com/i/teamlogos/soccer/500/"+t.team.id+".png"):"");
   var img=logo?'<img src="'+logo+'" alt="" loading="lazy" onerror="this.style.display=\'none\'">':"";
   return '<span class="crest '+(cls||"")+'">'+img+'<i>'+esc(ini||"؟")+'</i></span>';
 }
 function teamName(t){var n=(t&&(t.team?t.team.displayName:t.displayName))||"";return TM[n]||n;}
 function isWomen(l){return /women|vrouwen|femenil|frauen|damallsvenskan|toppserien|\bwsl\b|nwsl|premi[eè]re ligue|liga f\b/i.test(l);}
 
+var LOGOS={};
 var state={view:"list",date:null,filter:"all",data:{},loading:false,err:null,updated:null};
 var cache={};
 function fetchDay(k){
@@ -474,7 +500,7 @@ function normalize(json,key){
     var d=new Date(when); if(dayKey(d)!==key)return;
     var st=c.status||e.status||{}, ty=st.type||{};
     var home=null,away=null;
-    c.competitors.forEach(function(t){if(t.homeAway==="home")home=t;else if(t.homeAway==="away")away=t;});
+    c.competitors.forEach(function(t){if(t.homeAway==="home")home=t;else if(t.homeAway==="away")away=t;if(t.team&&t.team.id&&t.team.logo)LOGOS[t.team.id]=t.team.logo;});
     if(!home||!away){home=c.competitors[0];away=c.competitors[1];}
     var slug=(e.season&&e.season.slug)||"";
     var sk=slugKey(slug);
@@ -627,10 +653,10 @@ function matchHTML(m){
   var hc=m.home.team.color?"#"+m.home.team.color:"#2b6cb0";
   var hl=crest(m.home),al=crest(m.away);
   return '<div class="m" data-id="'+m.id+'"><span class="bar" style="background:'+esc(hc)+'"></span>'
-    +'<div class="st"><div class="t '+s.cls+'">'+esc(s.time)+'</div>'+(s.note?'<div class="'+(s.cls==="post"?"ft":"mnt")+'">'+esc(s.note)+'</div>':"")+'</div>'
+    +'<div class="st"><div class="t '+s.cls+'">'+esc(arNum(s.time))+'</div>'+(s.note?'<div class="'+(s.cls==="post"?"ft":"mnt")+'">'+esc(s.note)+'</div>':"")+'</div>'
     +'<div class="teams"><div class="tm'+(hWin?" win":"")+'">'+hl+'<span class="nm">'+esc(teamName(m.home))+'</span></div>'
     +'<div class="tm'+(aWin?" win":"")+'">'+al+'<span class="nm">'+esc(teamName(m.away))+'</span></div></div>'
-    +'<div class="sc"><div class="'+(hWin?"win":(m.state==="in"?"live":""))+'">'+esc(sc.h)+'</div><div class="'+(aWin?"win":(m.state==="in"?"live":""))+'">'+esc(sc.a)+'</div></div></div>';
+    +'<div class="sc"><div class="'+(hWin?"win":(m.state==="in"?"live":""))+'">'+esc(arNum(sc.h))+'</div><div class="'+(aWin?"win":(m.state==="in"?"live":""))+'">'+esc(arNum(sc.a))+'</div></div></div>';
 }
 function renderList(){
   state.view="list";
@@ -652,7 +678,7 @@ function renderList(){
     });
   }
   main.innerHTML=html;
-  document.getElementById("updated").textContent=state.updated?"آخر تحديث: "+new Intl.DateTimeFormat("ar-EG-u-nu-latn",{timeZone:TZ,hour:"2-digit",minute:"2-digit",hour12:true}).format(state.updated):"—";
+  document.getElementById("updated").textContent=state.updated?"آخر تحديث: "+new Intl.DateTimeFormat("ar-EG",{timeZone:TZ,hour:"2-digit",minute:"2-digit",hour12:true}).format(state.updated):"—";
   document.querySelectorAll(".day").forEach(function(b){b.onclick=function(){state.date=b.getAttribute("data-d");state.data={};state.filter="all";document.querySelectorAll(".f").forEach(function(x){x.classList.toggle("on",x.getAttribute("data-f")==="all");});load();};});
   var goalsScored=0;
   document.querySelectorAll(".m").forEach(function(el){
@@ -736,6 +762,7 @@ function renderMatch(id){
     .catch(function(e){main.innerHTML='<div class="err">مش قادر أجيب تفاصيل الماتش ده دلوقتي. جرب تاني. ['+esc((e&&e.message)||"")+']</div><a class="btn" href="#/">رجوع للماتشات</a>';});
 }
 function drawMatch(d){
+  try{((d.boxscore||{}).teams||[]).forEach(function(t){if(t.team&&t.team.id&&t.team.logo)LOGOS[t.team.id]=t.team.logo;});}catch(e){}
   var h=d.header||{},c=(h.competitions||[])[0]||{},comps=c.competitors||[];
   var home=comps.filter(function(x){return x.homeAway==="home";})[0]||comps[0];
   var away=comps.filter(function(x){return x.homeAway==="away";})[0]||comps[1];
@@ -755,10 +782,10 @@ function drawMatch(d){
     +'<div class="dleague">'+esc(lg)+'</div>'
     +'<div class="dscore">'
       +'<div class="dteam">'+crest(home,"lg")+'<span>'+esc(teamName(home))+'</span></div>'
-      +'<div class="dnum"><b>'+esc(hs)+'</b><i>:</i><b>'+esc(as)+'</b></div>'
+      +'<div class="dnum"><b>'+esc(arNum(hs))+'</b><i>:</i><b>'+esc(arNum(as))+'</b></div>'
       +'<div class="dteam">'+crest(away,"lg")+'<span>'+esc(teamName(away))+'</span></div>'
     +'</div>'
-    +'<div class="dstat"><span class="pill'+(ps.cls==="live"?" live":"")+'">'+(ps.cls==="live"?'<span class="pulse"></span>':"")+esc(ps.time)+(ps.note?" · "+esc(ps.note):"")+'</span>'
+    +'<div class="dstat"><span class="pill'+(ps.cls==="live"?" live":"")+'">'+(ps.cls==="live"?'<span class="pulse"></span>':"")+esc(arNum(ps.time))+(ps.note?" · "+esc(ps.note):"")+'</span>'
     +(venue?'<div style="margin-top:7px;font-size:11px;opacity:.8">'+esc(venue)+'</div>':"")+'</div></div>';
 
   var ke=(d.keyEvents||[]).filter(function(e){return e.type&&e.type.type;});
@@ -805,9 +832,9 @@ function drawMatch(d){
       }
       var hn=parseFloat(String(hv).replace("%",""))||0,an=parseFloat(String(av).replace("%",""))||0;
       var tot=hn+an,hp=tot?(hn/tot*100):50;
-      rows+='<div class="strow"><div class="v">'+esc(hv)+'</div><div class="mid"><div class="lbl">'+label+'</div>'
+      rows+='<div class="strow"><div class="v">'+esc(arNum(hv))+'</div><div class="mid"><div class="lbl">'+label+'</div>'
         +'<div class="track"><i class="h" style="width:'+hp.toFixed(1)+'%;background:'+esc(hc)+'"></i><i class="a" style="width:'+(100-hp).toFixed(1)+'%;background:'+esc(ac)+'"></i></div></div>'
-        +'<div class="v">'+esc(av)+'</div></div>';
+        +'<div class="v">'+esc(arNum(av))+'</div></div>';
     });
     if(rows)html+='<div class="sec view"><h3>'+SVG.stats+'الإحصائيات</h3>'+rows+'</div>';
   }
@@ -901,7 +928,7 @@ function renderPredictions(){
       +'<div class="prow"><span>'+esc(lgName(m.league))+'</span><span>'+esc(when)+'</span></div>'
       +'<div class="pteams"><div>'+crest(m.home)+'<b>'+esc(teamName(m.home))+'</b></div><span>×</span><div>'+crest(m.away)+'<b>'+esc(teamName(m.away))+'</b></div></div>'
       +'<div class="pbar"><i style="width:'+hp+'%;background:var(--accent)"></i><i style="width:'+dp+'%;background:#64748b"></i><i style="width:'+ap+'%;background:#f97316"></i></div>'
-      +'<div class="pmeta"><span>المفضّل: <b>'+esc(favName)+'</b> · '+favPct+'%</span>'+(p.ou?'<span>فوق/تحت '+p.ou+' هدف</span>':"")+'</div>'
+      +'<div class="pmeta"><span>المفضّل: <b>'+esc(favName)+'</b> · '+arNum(favPct)+'٪</span>'+(p.ou?'<span>فوق/تحت '+arNum(p.ou)+' هدف</span>':"")+'</div>'
       +'</div>';
   });
   html+='<div class="note">التوقع محسوب من أرقام المراهنات (moneyline) بعد تحويلها لاحتمالات وتطبيعها — مش رأي خبراء ولا ضمان.</div></div>';
