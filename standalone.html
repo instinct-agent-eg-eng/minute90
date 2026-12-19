@@ -439,26 +439,31 @@ document.addEventListener("touchstart",unlockAudio,{once:true});
 document.addEventListener("click",unlockAudio,{once:true});
 
 function checkGoals(evs){
-  if(!SET.sound)return;
-  var prev={};try{prev=JSON.parse(localStorage.getItem("m90_sc")||"{}");}catch(e){}
-  var now={},scored=false;
+  var prev=scoreMap(),now={},scored=false;
   evs.forEach(function(e){
     var h=parseInt(e.home.score,10),a=parseInt(e.away.score,10);
     if(isNaN(h)||isNaN(a))return;
     now[e.id]=h+"-"+a;
-    if(prev[e.id]&&prev[e.id]!==now[e.id]){
+    if(goalsPrimed&&prev[e.id]&&prev[e.id]!==now[e.id]){
       var p=prev[e.id].split("-").map(Number);
       if(h>p[0]||a>p[1])scored=true;
     }
   });
-  try{localStorage.setItem("m90_sc",JSON.stringify(now));}catch(e){}
-  if(scored)playGoal();
+  saveScoreMap(Object.assign(prev,now));
+  goalsPrimed=true;
+  if(scored&&SET.sound)playGoal();
 }
 
 /* ===== القائمة ===== */
-function load(){
+function sig(){
+  return JSON.stringify((state.data||[]).map(function(g){
+    return [g.league,g.matches.map(function(m){return [m.id,m.state,m.clock,m.detail,m.home.score,m.away.score];})];
+  }));
+}
+function load(silent){
   if(state.loading)return;
-  state.loading=true;setLoading();
+  state.loading=true;
+  if(!silent)setLoading();
   var key=state.date;
   var keys=[addDays(key,-1),key,addDays(key,1)];
   Promise.all(keys.map(function(k){return fetchDay(k).catch(function(){return null;});}))
@@ -466,14 +471,23 @@ function load(){
     var events=[],ok=false;
     res.forEach(function(j){if(j){ok=true;events=events.concat(normalize(j,key));}});
     state.loading=false;
-    if(!ok){state.err="مش قادر أوصل لبيانات الماتشات. اتأكد من النت وجرب تحديث.";renderList();return;}
+    if(!ok){
+      if(!silent){state.err="مش قادر أوصل لبيانات الماتشات. اتأكد من النت وجرب تحديث.";if(state.view==="list")renderList();}
+      return;
+    }
     state.err=null;
+    var before=state.sig;
     state.data=group(events.filter(function(e){return !isWomen(e.league);}));
+    state.sig=sig();
     state.updated=new Date();
     if(key===dayKey(new Date())) checkGoals(events);
-    if(state.view==="list") renderList();
-    schedule();
-  }).catch(function(){state.loading=false;state.err="حصلت مشكلة في تحميل البيانات.";renderList();});
+    if(state.view==="list"&&(!silent||state.sig!==before)){
+      var y=window.scrollY||0;
+      renderList();
+      window.scrollTo(0,y);
+    }
+    if(!silent)schedule();
+  }).catch(function(){state.loading=false;if(!silent){state.err="حصلت مشكلة في تحميل البيانات.";if(state.view==="list")renderList();}});
 }
 function setLoading(){if(state.data&&Object.keys(state.data).length)return;document.getElementById("main").innerHTML='<div class="skel"></div><div class="skel"></div><div class="skel"></div><div class="skel"></div>';}
 function filtered(){
@@ -544,8 +558,37 @@ function pctOf(name,v){
   if(name==="passPct"||name==="possessionPct") return v.indexOf("%")>-1?v:v+"%";
   return v;
 }
+function refreshMatch(){
+  var id=state.matchId;
+  if(!id){load(true);schedule();return;}
+  fetch(SUM+encodeURIComponent(id),{cache:"no-store"}).then(function(r){if(!r.ok)throw new Error("HTTP");return r.json();})
+    .then(function(d){
+      var c=((d.header||{}).competitions||[])[0]||{};
+      var comps=c.competitors||[];
+      var h=comps.filter(function(x){return x.homeAway==="home";})[0]||comps[0];
+      var a=comps.filter(function(x){return x.homeAway==="away";})[0]||comps[1];
+      if(h&&a){
+        var prev=scoreMap()[id];
+        var cur=(h.score!=null?h.score:"-")+"-"+(a.score!=null?a.score:"-");
+        if(goalsPrimed&&prev&&prev!==cur){
+          var p=prev.split("-").map(Number);
+          var nh=parseInt(h.score,10),na=parseInt(a.score,10);
+          if(nh>p[0]||na>p[1]){if(SET.sound)playGoal();}
+        }
+        var m=scoreMap();m[id]=cur;saveScoreMap(m);
+        var st=(c.status||{}),ty=st.type||{};
+        state.matchLive=(ty.state==="in");
+      }
+      var y=window.scrollY||0;
+      drawMatch(d);
+      window.scrollTo(0,y);
+      schedule();
+    })
+    .catch(function(){schedule();});
+}
 function renderMatch(id){
   state.view="match";
+  state.matchId=id;
   document.getElementById("strip").style.display="none";
   var main=document.getElementById("main");
   main.innerHTML='<div class="skel"></div><div class="skel"></div><div class="skel"></div><div class="skel"></div>';
@@ -566,6 +609,9 @@ function drawMatch(d){
   var lg=lgName((h.league&&h.league.name)||"");
   var venue=(c.venue&&c.venue.fullName)||"";
   var hs=home.score!=null?home.score:"-",as=away.score!=null?away.score:"-";
+  state.matchLive=(ty.state==="in");
+  try{var sm=scoreMap();sm[c.id||state.matchId]=hs+"-"+as;saveScoreMap(sm);}catch(e){}
+  goalsPrimed=true;
   var html='<div class="dhead"><div class="glow" style="background:radial-gradient(circle at 20% 0%, '+esc(hc)+'55, transparent 60%),radial-gradient(circle at 80% 0%, '+esc(ac)+'55, transparent 60%)"></div>'
     +'<a class="dback" href="#/">› رجوع</a>'
     +'<div class="dleague">'+esc(lg)+'</div>'
@@ -679,11 +725,22 @@ function route(){
   if(!state.data||!Object.keys(state.data).length){load();}else{renderList();}
 }
 var timer=null;
+function anyLive(){
+  if(state.view==="match"&&state.matchLive)return true;
+  var has=false;
+  (state.data||[]).forEach(function(g){g.matches.forEach(function(m){if(m.state==="in")has=true;});});
+  return has;
+}
 function schedule(){
-  if(timer)clearTimeout(timer);
-  var hasLive=false;
-  (state.data||[]).forEach(function(g){g.matches.forEach(function(m){if(m.state==="in")hasLive=true;});});
-  timer=setTimeout(function(){if(state.view==="list"){load();}},hasLive?60000:180000);
+  if(timer){clearTimeout(timer);timer=null;}
+  if(document.visibilityState!=="visible")return;
+  var ms=anyLive()?30000:300000;
+  timer=setTimeout(function(){
+    timer=null;
+    if(document.visibilityState!=="visible")return;
+    if(state.view==="match"){refreshMatch();}else{load(true);}
+    schedule();
+  },ms);
 }
 document.getElementById("refresh").onclick=function(){
   var b=this;b.classList.add("spin");cache={};
@@ -699,7 +756,11 @@ document.querySelectorAll(".f").forEach(function(b){
   };
 });
 document.addEventListener("visibilitychange",function(){
-  if(document.visibilityState==="visible"&&state.updated&&Date.now()-state.updated>45000&&state.view==="list"){cache={};load();}
+  if(document.visibilityState==="visible"){
+    cache={};
+    if(state.view==="match"){refreshMatch();}else{load(true);}
+    schedule();
+  }else if(timer){clearTimeout(timer);timer=null;}
 });
 window.addEventListener("hashchange",route);
 state.date=dayKey(new Date());
