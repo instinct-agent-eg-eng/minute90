@@ -486,8 +486,12 @@ function group(evs){
   evs.forEach(function(e){var k=e.leagueAr||lgName(e.league)||"أخرى";(map[k]=map[k]||[]).push(e);});
   var arr=Object.keys(map).map(function(k){return {league:k,matches:map[k]};});
   arr.forEach(function(g){g.matches.sort(function(a,b){return a.date-b.date;});});
-  var prio={"UEFA Champions League":1,"CAF Champions League":2,"CAF Confederation Cup":3,"English Premier League":4,"LALIGA":5,"Serie A":6,"Bundesliga":7,"Ligue 1":8,"Saudi Pro League":9};
-  arr.sort(function(a,b){var pa=prio[a.league]||50,pb=prio[b.league]||50;if(pa!==pb)return pa-pb;return a.matches[0].date-b.matches[0].date;});
+  var PRIO={"english-premier-league":1,"spanish-laliga":2,"italian-serie-a":3,"german-bundesliga":4,"french-ligue-1":5,"uefa-champions-league":6,"caf-champions-league":7,"saudi-pro-league":8,"caf-confederation-cup":9,"english-league-championship":10,"uefa-europa-league":11,"uefa-conference-league":12,"egyptian-premier-league":13};
+  arr.sort(function(a,b){
+    var pa=PRIO[a.matches[0].slug]||50,pb=PRIO[b.matches[0].slug]||50;
+    if(pa!==pb)return pa-pb;
+    return a.matches[0].date-b.matches[0].date;
+  });
   return arr;
 }
 function statusOf(m){
