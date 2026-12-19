@@ -514,6 +514,9 @@ function unlockAudio(){ try{ var a=goalAudio(); if(!a)return; a.muted=true; var 
 document.addEventListener("touchstart",unlockAudio,{once:true});
 document.addEventListener("click",unlockAudio,{once:true});
 
+var goalsPrimed=false;
+function scoreMap(){try{return JSON.parse(localStorage.getItem("m90_sc")||"{}");}catch(e){return {};}}
+function saveScoreMap(m){try{localStorage.setItem("m90_sc",JSON.stringify(m));}catch(e){}}
 function checkGoals(evs){
   var prev=scoreMap(),now={},scored=false;
   evs.forEach(function(e){
