@@ -1170,6 +1170,7 @@ function renderTab(t){
     var all=(d.keyEvents||[]).filter(function(e){return e&&e.type&&e.type.type;});
     if(!all.length){body.innerHTML=emptyBox("مفيش أحداث متاحة لسه");return;}
     var SKIP={kickoff:1,"start-delay":1,"end-delay":1,"start-2nd-half":1};
+    var hsc=(home&&home.score!=null)?home.score:"-",asc=(away&&away.score!=null)?away.score:"-";
     var homeId=String((home&&home.team&&home.team.id)||"");
     var awayId=String((away&&away.team&&away.team.id)||"");
     var rows=[];
@@ -1212,7 +1213,7 @@ function renderTab(t){
         who='<b><span class="arr in">▲</span>'+esc(pin||"—")+'</b><small><span class="arr out">▼</span>'+esc(pout||"—")+'</small>';
         return '<div class="tlev sub"><span class="tlmin">'+esc(min)+'</span><span class="tlico">'+ico+'</span><span class="tlwho">'+who+'</span></div>';
       }else if(/halftime/i.test(tt)){
-        return '<div class="tlhalf"><b>'+esc(arNum(hs))+' - '+esc(arNum(as))+'</b><span>نهاية الشوط الأول</span></div>';
+        return '<div class="tlhalf"><b>'+esc(arNum(hsc))+' - '+esc(arNum(asc))+'</b><span>نهاية الشوط الأول</span></div>';
       }else if(/var/i.test(tt)){
         ico=SVG.stats;who=nm(ps[0])||"مراجعة VAR";second=e.text||"";
       }else{
@@ -1230,7 +1231,7 @@ function renderTab(t){
       html+=rowHTML(e);
       if(!halfDone&&/halftime/i.test(e.type.type||""))halfDone=true;
     });
-    if(ty.state==="post")html+='<div class="tlhalf last"><b>'+esc(arNum(hs))+' - '+esc(arNum(as))+'</b><span>نهاية المباراة</span></div>';
+    if(ty.state==="post")html+='<div class="tlhalf last"><b>'+esc(arNum(hsc))+' - '+esc(arNum(asc))+'</b><span>نهاية المباراة</span></div>';
     html+='</div>';
     body.innerHTML=html;
     return;
