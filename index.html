@@ -1196,6 +1196,7 @@ function renderTab(t){
       return "h";
     }
     function nm(p){return (p&&p.athlete&&p.athlete.displayName)||"";}
+    function bidi(x){x=String(x==null?"":x);return /[A-Za-z]/.test(x)?("\u2066"+x+"\u2069"):x;}
     function rowHTML(e,rh,ra){
       var tt=e.type.type||"",min=((e.clock||{}).displayValue)||"";
       var ps=e.participants||[];
@@ -1230,7 +1231,7 @@ function renderTab(t){
       if(second)second=second;
       else if(teamNm)second=teamNm;
       return '<div class="tlev '+cls+'"><span class="tlmin">'+esc(min)+'</span><span class="tlico">'+ico+'</span>'
-        +'<span class="tlwho"><b>'+esc(who)+'</b>'+(second?'<small>'+esc(second)+'</small>':"")+'</span></div>';
+        +'<span class="tlwho"><b>'+esc(bidi(who))+'</b>'+(second?'<small>'+esc(bidi(second))+'</small>':"")+'</span></div>';
     }
     var html='<div class="tl">';
     var rh=0,ra=0;
